@@ -1,0 +1,25 @@
+{
+ "siteName": "01tao",
+ "channels": [
+  {
+   "name": "Tesla Guides",
+   "url": "/tesla/"
+  },
+  {
+   "name": "Charging Guides",
+   "url": "/charging/"
+  },
+  {
+   "name": "Buying & Ownership",
+   "url": "/buying-ownership/"
+  },
+  {
+   "name": "Energy & Storage",
+   "url": "/energy/"
+  },
+  {
+   "name": "Driving & Range",
+   "url": "/driving-range/"
+  }
+ ]
+}

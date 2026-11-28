@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://01tao.com/sitemap.xml
