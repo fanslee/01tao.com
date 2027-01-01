@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Book 2 — extra guide: positions, judged by the geometry they produce."""
 
+import viz
+
 ARTICLE = {
     "slug": "positions",
     "title": "Positions, Judged by What They Actually Do",
@@ -65,6 +67,10 @@ ARTICLE = {
              "sleep involved.",
          ],
          "blocks": [
+             {"svg": viz.contact_scale(),
+              "caption": "Clitoral contact during thrusting, scored 0 to 5 from the geometry "
+                         "alone. It is an editorial reading of the angle, not a measurement, and a "
+                         "hand, a toy or a small vibrator changes any row upward."},
              {"table": {
                  "head": ["Setup", "Geometry", "What it favours", "Watch for"],
                  "rows": [

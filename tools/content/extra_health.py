@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Book 1 — extra guide: food, sleep, rest, daily habits and supplements."""
 
+import viz
+
 ARTICLE = {
     "slug": "foundation",
     "title": "Food, Sleep, Rest: The Foundation Under Everything",
@@ -45,6 +47,10 @@ ARTICLE = {
                  "Everything sold as an aphrodisiac. Usually nothing, occasionally a stimulant "
                  "wearing a costume.",
              ]},
+             {"svg": viz.leverage_scale(),
+              "caption": "The same ranking, drawn. Bar length is the relative size of the effect, "
+                         "the axis is zero: sleep lifts most, alcohol in quantity lowers most, and "
+                         "supplements do nothing in a body that is not deficient."},
          ]},
         {"h2": "Sleep, the largest single variable",
          "paras": [
@@ -166,6 +172,11 @@ ARTICLE = {
              "The point of a template is to remove decisions, not to be followed perfectly.",
          ],
          "blocks": [
+             {"svg": viz.day_clock(),
+              "caption": "One day, plotted. The lavender band is the night, 23:00 to 07:00; the "
+                         "hatched block is the three hours before bed, where alcohol costs the "
+                         "most, because it wrecks the second half of the night that does the "
+                         "repair work."},
              {"table": {
                  "head": ["When", "What", "Why it is there"],
                  "rows": [

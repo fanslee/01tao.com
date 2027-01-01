@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Book 1 — extra guide: movement (yoga, Pilates, strength, breath), pose by pose."""
 
+import viz
+
 ARTICLE = {
     "slug": "movement",
     "title": "Movement That Changes Sex: Yoga, Pilates, and the Rest",
@@ -54,6 +56,10 @@ ARTICLE = {
              "actually keep.",
          ],
          "blocks": [
+             {"svg": viz.sequence_minutes(),
+              "caption": "The sequence as dosed above. At the top of every range it adds up to "
+                         "about fourteen minutes, not ten, which is why the short version keeps "
+                         "the first four moves and the last one."},
              {"table": {
                  "head": ["Move", "Dose", "What it is for"],
                  "rows": [

@@ -35,6 +35,11 @@ substantial: the next build overwrites it.
   an `ARTICLES` list, and must end with `CHANNEL["articles"] = ARTICLES`.
 - `pages.py` — the standalone pages, including the age policy.
 - `extra_movement.py`, `extra_health.py`, `extra_men.py`, `extra_positions.py` — late additions.
+- `viz.py` — four hand-built inline SVG figures (`sequence_minutes`, `contact_scale`,
+  `leverage_scale`, `day_clock`). No chart library: each function returns an `<svg>` string, so the
+  labels stay selectable text and the figures scale with the column. Articles use them as
+  `{"svg": viz.fn(), "caption": "..."}` blocks, which `render_blocks` turns into
+  `<figure class="figure">`; the CSS breaks figures out of the reading column exactly like tables.
   Each holds a single `ARTICLE`; `build_site.py` inserts them into the right book at a fixed
   position, so the book order, the index and the sitemap stay consistent. Add a guide this way
   rather than renumbering an existing module.
@@ -76,21 +81,21 @@ failing open, and a `noscript` line inside it says so.
 AdSense loader, every unit and the placeholders in one pass. `ads.txt` and the publisher
 id stay either way.
 
-Two slot ids live in the same file under `SITE["ad_slots"]`. Both are responsive `auto` units
-already running on the same publisher account, so every position emits the same attributes
+Two slot ids live in the same file under `SITE["ad_slots"]`. Both are dedicated 01tao.com
+responsive `auto` units, so every position emits the same attributes
 (`data-ad-format="auto"`, full-width responsive). Do not add `data-ad-layout="in-article"` unless
 the unit was actually created as an In-article unit: a mismatch renders nothing at all.
 
 ```python
 "ad_slots": {
-    "in_article": "6825683285",   # rectangle / auto unit
-    "display":    "1338418855",   # banner / auto unit
+    "in_article": "4111151735",   # responsive unit, mid-article
+    "display":    "1659971169",   # responsive unit, full block width
 },
 ```
 
 While an id is empty the build writes a labelled placeholder instead of an empty `<ins>`,
-so the layout never shows a blank frame. Sharing a unit across two sites works, but AdSense
-reports the impressions under one ad unit; create dedicated units if per-site numbers matter.
+so the layout never shows a blank frame. Two units that are one unit each is the whole
+inventory; if a third position is ever wanted, add a third id rather than reusing one.
 
 Placement is fixed and deliberately sparse — at most two units on any page:
 

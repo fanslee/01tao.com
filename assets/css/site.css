@@ -292,6 +292,90 @@ a:hover { color: var(--rose); }
   letter-spacing: -.01em;
   margin: 0;
 }
+.block-dek {
+  margin: .8rem 0 0;
+  max-width: 34rem;
+  font-family: var(--sans);
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* the practical trio: positions, movement, daily foundation */
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border-top: 1px solid var(--rule);
+}
+.practice {
+  display: block;
+  background: var(--paper-2);
+  padding: 1.7rem 1.5rem 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background .15s ease;
+}
+.practice:hover { background: var(--rose-soft); }
+.practice-n {
+  display: block;
+  font-family: var(--serif);
+  font-size: .82rem;
+  letter-spacing: .16em;
+  color: var(--gold);
+  margin-bottom: .7rem;
+}
+.practice h3 {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.32;
+  margin: 0 0 .5rem;
+}
+.practice-dek {
+  margin: 0 0 .9rem;
+  font-family: var(--sans);
+  font-size: .84rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.practice ul {
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: .84rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.practice ul li {
+  position: relative;
+  padding-left: .95rem;
+  margin-bottom: .5rem;
+}
+.practice ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 5px;
+  height: 1px;
+  background: var(--rose);
+}
+.practice-more {
+  display: block;
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+@media (max-width: 900px) {
+  .practice-grid { grid-template-columns: 1fr; }
+  .practice { padding: 1.4rem 1.2rem 1.2rem; }
+}
 
 .book {
   display: grid;
@@ -657,6 +741,27 @@ blockquote {
 .post-body .table-wrap { width: calc(100% + 10rem); margin-left: -5rem; }
 @media (max-width: 900px) {
   .post-body .table-wrap { width: 100%; margin-left: 0; }
+}
+
+/* hand-built SVG figures use the same break-out as tables, for the same reason:
+   chart labels are unreadable at a 40rem measure */
+.figure { margin: 2.4rem 0; }
+.post-body .figure { width: calc(100% + 10rem); margin-left: -5rem; }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption {
+  margin-top: .8rem;
+  font-family: var(--sans);
+  font-size: .8rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 44rem;
+}
+@media (max-width: 900px) {
+  .post-body .figure { width: 100%; margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .figure { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .figure svg { min-width: 32rem; }
 }
 table { border-collapse: collapse; width: 100%; max-width: 100%; font-size: .9rem; }
 th, td {

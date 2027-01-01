@@ -20,6 +20,7 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(HERE, "content"))
 
 import meta          # noqa: E402
+import viz           # noqa: E402
 import c0_ground     # noqa: E402
 import c1_self       # noqa: E402
 import c2_pair       # noqa: E402
@@ -50,6 +51,34 @@ for ch in CHANNELS:
         a["channel"] = ch["key"]
         ALL_ARTICLES.append(a)
 BY_SLUG = {a["slug"]: a for a in ALL_ARTICLES}
+
+# The three practical guides, surfaced on the homepage. Bullets are the four concrete things
+# each guide actually delivers, so a reader can tell from the band whether it is what they want.
+PRACTICE = [
+    ("01", "positions", [
+        "A pillow under the hips shifts the angle ten to fifteen degrees, off the cervix and onto "
+        "the front wall.",
+        "Coital alignment: shift up until the base presses the clitoris, then rock instead of "
+        "thrust.",
+        "Nine setups in one table: geometry, who each one favours, what to watch for.",
+        "What to change when deep penetration hurts, or when hips and back will not cooperate.",
+    ]),
+    ("02", "movement", [
+        "The ten-minute sequence: cat-cow, bridge 3 x 30s, happy baby, butterfly with a 4-in / "
+        "6-out breath.",
+        "Six Pilates moves that transfer: pelvic tilt, bridge with march, clamshell, dead bug, "
+        "side-lying lift, breath.",
+        "Pelvic floor in both directions: ten five-second holds, ten quick flicks, ten releases.",
+        "Three lifts twice a week, cardio three times, and a twelve-week table.",
+    ]),
+    ("03", "foundation", [
+        "Seven to nine hours of sleep with a fixed wake time: the largest lever, and free.",
+        "Alcohol raises the expectation of sex and lowers the response; both halves matter.",
+        "The Mediterranean pattern, plus the six nutrients worth testing rather than "
+        "supplementing.",
+        "A day plotted hour by hour: daylight, protein breakfast, caffeine cut-off, lights down.",
+    ]),
+]
 
 def ad_unit(kind="display", label="Advertisement"):
     """One ad position.
@@ -292,6 +321,11 @@ def render_blocks(blocks):
             out.append('<div class="table-wrap"><table><thead><tr>%s</tr></thead>'
                        '<tbody>%s</tbody></table></div>'
                        % (head_row, body_rows))
+        elif isinstance(b, dict) and "svg" in b:
+            # Hand-built inline figure. The markup is authored in tools/content/viz.py, never
+            # user data, so it is inserted as-is; only the caption is escaped.
+            out.append('<figure class="figure">%s<figcaption>%s</figcaption></figure>'
+                       % (b["svg"], esc(b.get("caption", ""))))
         elif isinstance(b, dict) and "quote" in b:
             out.append('<blockquote>%s</blockquote>' % esc(b["quote"]))
         elif isinstance(b, dict) and b.get("note") == "EMAIL_IMAGE":
@@ -452,6 +486,27 @@ def home_page():
     body.append('</div>')
     body.append('<p class="statement-quote">Ask for what you want. Name what you like. '
                 'Expect to finish.</p>')
+    body.append('</div></section>')
+
+    # The practical trio: positions, movement, daily foundation. These are the three guides
+    # people look for first, so they get their own band above the book list rather than
+    # sitting three clicks deep inside a book.
+    body.append('<section class="block block-practice"><div class="block-head">'
+                '<p class="kicker">Practice</p><h2>Three guides you can use this week.</h2>'
+                '<p class="block-dek">Positions, movement, and the daily foundation: the practical '
+                'half of the library, with the numbers attached.</p></div>'
+                '<div class="practice-grid">')
+    for n, slug, items in PRACTICE:
+        a = BY_SLUG[slug]
+        lis = "".join("<li>%s</li>" % esc(i) for i in items)
+        body.append(
+            '<a class="practice" href="%s">\n'
+            '  <span class="practice-n">%s</span>\n'
+            '  <h3>%s</h3>\n'
+            '  <p class="practice-dek">%s</p>\n'
+            '  <ul>%s</ul>\n'
+            '  <span class="practice-more">%d min read &rarr;</span>\n'
+            '</a>' % (article_url(a), esc(n), esc(a["title"]), esc(a["dek"]), lis, a["minutes"]))
     body.append('</div></section>')
 
     body.append('<section class="block"><div class="block-head"><p class="kicker">The five books</p>'
