@@ -160,7 +160,7 @@ ARTICLES = [
              "a": "Common. Usually it is a shift in attention, a spike of anxiety, or a physical "
                   "discomfort. Stopping and restarting is not a failure of the encounter."},
         ],
-        "related": ["orgasm-anatomy", "masturbation", "consent-as-practice"],
+        "related": ["orgasm-anatomy", "masturbation", "consent-as-practice", "movement"],
     },
     {
         "slug": "orgasm-anatomy",

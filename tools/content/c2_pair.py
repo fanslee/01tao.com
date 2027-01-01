@@ -244,7 +244,7 @@ ARTICLES = [
                   "the conditions one at a time. If it is impossible in every setting, that is worth a "
                   "clinical conversation about medication, hormones, and pain."},
         ],
-        "related": ["asking-for-what-you-want", "orgasm-anatomy", "pleasure-anatomy"],
+        "related": ["asking-for-what-you-want", "orgasm-anatomy", "pleasure-anatomy", "positions"],
     },
     {
         "slug": "desire-discrepancy",
@@ -304,7 +304,8 @@ ARTICLES = [
                  "investigating.",
              ]},
         ],
-        "related": ["mental-health-and-desire", "asking-for-what-you-want", "intimacy-after-60"],
+        "related": ["mental-health-and-desire", "asking-for-what-you-want", "intimacy-after-60",
+                    "foundation"],
     },
     {
         "slug": "barriers-and-safer-sex",

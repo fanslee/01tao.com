@@ -19,12 +19,15 @@ PAGES = [
              "paras": [
                  "Tao means the way: the pattern things follow when nobody is forcing them. Zero and "
                  "one are the two symbols a computer uses to represent everything, and they are also "
-                 "the two shapes a body can be reduced to, the circle and the line, the receptive and "
-                 "the projective. The name is a pun that holds three ideas at once, and all three are "
-                 "relevant to the subject.",
-                 "This site is not a religion and does not ask you to believe anything metaphysical. "
-                 "The sequence is used as a structure, the way an architect uses a grid: it decides "
-                 "where things go.",
+                 "the two shapes a body offers: the circle and the line, the vulva and the penis, the "
+                 "receptive and the projective. The name is a pun that holds three ideas at once, and "
+                 "all three are relevant to the subject: the code, the two sexes, and the way.",
+                 "The library is named for both bodies because it is written for both. Women are the "
+                 "first reader, for reasons the about page sets out. Men are the second, addressed "
+                 "directly and without flattery, because a subject that is only ever explained to one "
+                 "of the two people in the room has not been explained. This site is not a religion "
+                 "and does not ask you to believe anything metaphysical. The sequence is used as a "
+                 "structure, the way an architect uses a grid: it decides where things go.",
              ]},
             {"h2": "The sequence",
              "paras": [
@@ -126,7 +129,7 @@ PAGES = [
         "dek": "A small, independent library about sexual health, written in plain American English "
                "and organized on one structural idea.",
         "summary": "Who writes 01tao, what the editorial position is, and why the site is built around "
-                   "women's pleasure and sexual equality.",
+                   "women's pleasure, men's pleasure, and the equality between them.",
         "updated": UPDATED,
         "sections": [
             {"h2": "What this is",
@@ -134,8 +137,8 @@ PAGES = [
                  "01tao is a static, ad-supported library of sexual health writing. There are no "
                  "accounts, no comments, no newsletter, and no tracking beyond what advertising "
                  "requires. Nothing you read here is recorded.",
-                 "The library is forty guides across five books, each written to be read in one sitting "
-                 "and used the same day.",
+                 "The library is forty-three guides across five books, each written to be read in one "
+                 "sitting and used the same day.",
              ]},
             {"h2": "The editorial position",
              "paras": [
@@ -148,6 +151,13 @@ PAGES = [
                  "orgasm gap, the delay in treating pelvic pain, and the frequency with which women's "
                  "symptoms are attributed to mood are all documented, and all are addressed directly "
                  "here.",
+                 "Men are the other half of the audience, and they are addressed on their own terms "
+                 "rather than as an accessory. That is a practical decision: the orgasm gap closes in "
+                 "beds where the person with the penis treats the clitoris as part of the job "
+                 "description. The guides for men are not softened versions of the women's ones. They "
+                 "take on the male script from the inside, the erection treated as a performance "
+                 "review, duration treated as a scoreboard, and receiving treated as a skill nobody "
+                 "thought to teach.",
                  "That position implies a commitment: this site treats a woman's orgasm as an expected "
                  "outcome rather than a bonus, and treats a partner's indifference to it as a problem "
                  "worth naming.",

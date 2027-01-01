@@ -652,6 +652,12 @@ blockquote {
 }
 
 .table-wrap { overflow-x: auto; margin: 0 0 1.4rem; -webkit-overflow-scrolling: touch; }
+/* reference tables with three or four columns break out of the reading column, because
+   a 40rem measure turns them into a ladder of single words */
+.post-body .table-wrap { width: calc(100% + 10rem); margin-left: -5rem; }
+@media (max-width: 900px) {
+  .post-body .table-wrap { width: 100%; margin-left: 0; }
+}
 table { border-collapse: collapse; width: 100%; max-width: 100%; font-size: .9rem; }
 th, td {
   text-align: left;

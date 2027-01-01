@@ -26,6 +26,17 @@ import c2_pair       # noqa: E402
 import c3_third      # noqa: E402
 import c4_world      # noqa: E402
 import pages         # noqa: E402
+import extra_movement    # noqa: E402
+import extra_health      # noqa: E402
+import extra_men         # noqa: E402
+import extra_positions   # noqa: E402
+
+# Extra guides are merged into the book they belong to, at a fixed reading position,
+# so the channel lists, the index pages and the sitemap all stay in one order.
+c1_self.CHANNEL["articles"].insert(0, extra_health.ARTICLE)
+c1_self.CHANNEL["articles"].insert(4, extra_movement.ARTICLE)
+c1_self.CHANNEL["articles"].insert(1, extra_men.ARTICLE)
+c2_pair.CHANNEL["articles"].insert(3, extra_positions.ARTICLE)
 
 SITE = meta.SITE
 BASE = SITE["base"]
@@ -90,10 +101,10 @@ def pretty_date(iso):
 
 
 # --------------------------------------------------------------------------- chrome
-def head(title, description, path, schema="", body_class=""):
+def head(title, description, path, schema="", body_class="", with_ads=True):
     canonical = BASE + path
     ad_loader = ""
-    if ADS:
+    if ADS and with_ads:
         ad_loader = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                      '?client=%s" crossorigin="anonymous"></script>\n' % SITE["adsense"])
     return (
@@ -223,7 +234,10 @@ def age_gate():
 
 
 def shell(title, description, path, body, active="", schema="", body_class="", before_footer=""):
-    return (head(title, description, path, schema, body_class)
+    # the AdSense loader only goes on pages that actually carry a unit, so index,
+    # legal and error pages never load it and never pick up stray auto ads
+    with_ads = ('class="ad-slot"' in body) or ('class="adsbygoogle"' in body)
+    return (head(title, description, path, schema, body_class, with_ads)
             + age_notice()
             + age_gate()
             + header(active)
@@ -426,10 +440,12 @@ def home_page():
     body.append('<section class="statement">')
     body.append('<div class="statement-inner">')
     body.append('<p class="kicker">The position</p>')
-    body.append('<h2>Written for women first.</h2>')
-    body.append('<p class="statement-lede">Most sexual health writing is a list of things to avoid. '
-                'This library starts from what a body is for, and treats a woman&rsquo;s orgasm as an '
-                'expected result rather than a courtesy.</p>')
+    body.append('<h2>Written for two bodies, not one.</h2>')
+    body.append('<p class="statement-lede">Most sexual health writing is a list of things to avoid, '
+                'or a manual for one body&rsquo;s performance. This library starts from what each body '
+                'is actually built to feel: a woman&rsquo;s orgasm as an expected result rather than a '
+                'courtesy, a man&rsquo;s pleasure as something other than a scoreboard, and the two of '
+                'them as equal parties rather than a giver and a receiver.</p>')
     body.append('<div class="statement-cols">')
     for head, text in meta.STATEMENT:
         body.append('<div><h3>%s</h3><p>%s</p></div>' % (esc(head), esc(text)))
