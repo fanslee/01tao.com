@@ -126,6 +126,7 @@ PAGES = [
         "path": "/about/",
         "kicker": "About",
         "title": "About 01tao",
+        "seo_title": "About 01tao: Who Writes This, and Why",
         "dek": "A small, independent library about sexual health, written in plain American English "
                "and organized on one structural idea.",
         "summary": "Who writes 01tao, what the editorial position is, and why the site is built around "
@@ -186,6 +187,7 @@ PAGES = [
         "path": "/editorial/",
         "kicker": "Editorial policy",
         "title": "How We Write",
+        "seo_title": "How We Write: 01tao Editorial Standards",
         "dek": "Sources, standards, review, and corrections. The boring document that decides whether "
                "the rest of it can be trusted.",
         "summary": "01tao's editorial standards: which sources we rely on, how we handle uncertainty, "
@@ -304,6 +306,7 @@ PAGES = [
         "path": "/privacy/",
         "kicker": "Legal",
         "title": "Privacy Policy",
+        "seo_title": "Privacy Policy: What 01tao Collects and Why",
         "dek": "What this site does and does not collect, and what third parties are involved.",
         "summary": "01tao privacy policy: no accounts, no health data collected, cookies used by "
                    "advertising partners, and how to opt out.",
@@ -368,6 +371,7 @@ PAGES = [
         "path": "/terms/",
         "kicker": "Legal",
         "title": "Terms of Use",
+        "seo_title": "Terms of Use for 01tao.com",
         "dek": "The short version: read it, use it, do not republish it as your own.",
         "summary": "Terms of use for 01tao.com, covering acceptable use, intellectual property, and "
                    "limitation of liability.",
@@ -463,6 +467,7 @@ PAGES = [
         "path": "/contact/",
         "kicker": "Contact",
         "title": "Contact",
+        "seo_title": "Contact 01tao: Corrections and Permissions",
         "dek": "Corrections, questions, and permissions. The address is shown as an image so that "
                "automated scrapers cannot harvest it.",
         "summary": "How to contact 01tao, including the address shown as an image to prevent scraping, "

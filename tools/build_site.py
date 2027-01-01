@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.join(HERE, "content"))
 
 import meta          # noqa: E402
 import viz           # noqa: E402
+import seo           # noqa: E402
+import pillar        # noqa: E402
 import c0_ground     # noqa: E402
 import c1_self       # noqa: E402
 import c2_pair       # noqa: E402
@@ -129,48 +131,148 @@ def pretty_date(iso):
     return "%s %d, %s" % (months[int(m) - 1], int(d), y)
 
 
+# --------------------------------------------------------------------------- schema
+ORG_ID = BASE + "/#org"
+SITE_ID = BASE + "/#site"
+
+ORG_LD = {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    "name": "01tao",
+    "url": BASE + "/",
+    "logo": {"@type": "ImageObject", "url": BASE + "/assets/img/og.png",
+             "width": 1200, "height": 630},
+    "description": "An independent sexual health library: anatomy, pleasure, consent, "
+                   "contraception and care, written in plain American English for adults.",
+    "foundingDate": "2027",
+}
+
+SITE_LD = {
+    "@type": "WebSite",
+    "@id": SITE_ID,
+    "url": BASE + "/",
+    "name": "01tao",
+    "alternateName": "01tao sexual health library",
+    "inLanguage": "en-US",
+    "publisher": {"@id": ORG_ID},
+    "description": "Sex education from first principles: zero, one, two, three, ten thousand. "
+                   "43 guides, all free, all plain language, all for adults.",
+}
+
+
+def ld(obj):
+    """One JSON-LD block. Compact separators keep the payload small."""
+    return ('<script type="application/ld+json">\n%s\n</script>\n'
+            % json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
+
+
+def graph(*nodes):
+    return ld({"@context": "https://schema.org", "@graph": [n for n in nodes if n]})
+
+
+def crumb_ld(trail):
+    """trail: [(name, path), ...] with the home page first."""
+    items = []
+    for i, (name, path) in enumerate(trail, 1):
+        items.append({"@type": "ListItem", "position": i, "name": name,
+                      "item": BASE + path})
+    return {"@type": "BreadcrumbList", "@id": BASE + trail[-1][1] + "#crumbs",
+            "itemListElement": items}
+
+
+def item_list(articles, list_id):
+    return {"@type": "ItemList", "@id": list_id, "numberOfItems": len(articles),
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "url": BASE + article_url(a),
+                 "name": a["title"]} for i, a in enumerate(articles, 1)]}
+
+
+def faq_ld(faq, page_url):
+    if not faq:
+        return None
+    return {"@type": "FAQPage", "@id": page_url + "#faq",
+            "mainEntity": [{"@type": "Question", "name": q["q"],
+                            "acceptedAnswer": {"@type": "Answer", "text": q["a"]}}
+                           for q in faq]}
+
+
+def howto_ld(p):
+    steps = [{"@type": "HowToStep", "position": i, "name": name, "text": text}
+             for i, (name, text) in enumerate(p["steps"], 1)]
+    return {"@type": "HowTo", "@id": BASE + p["path"] + "#howto",
+            "name": "How to orgasm: an eight-step sequence",
+            "description": "Remove the blockers, allow ten minutes of arousal, choose an angle "
+                           "that keeps the clitoris in contact, and let the person being "
+                           "stimulated set the pace.",
+            "totalTime": "PT20M", "step": steps}
+
+
 # --------------------------------------------------------------------------- chrome
-def head(title, description, path, schema="", body_class="", with_ads=True):
+def head(title, description, path, schema="", body_class="", with_ads=True,
+         keywords="", og_type="website", robots=None, published=None):
     canonical = BASE + path
+    if robots is None:
+        # max-snippet and max-image-preview are asked for on purpose: the site wants full
+        # snippets in search and full cards in AI answers, which is what GEO needs.
+        robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"
     ad_loader = ""
     if ADS and with_ads:
         ad_loader = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                      '?client=%s" crossorigin="anonymous"></script>\n' % SITE["adsense"])
-    return (
-        '<!doctype html>\n<html lang="en">\n<head>\n'
-        '%s'
-        '<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        '<title>%s</title>\n'
-        '<meta name="description" content="%s">\n'
-        '<link rel="canonical" href="%s">\n'
-        '<meta name="theme-color" content="#fdf9f5">\n'
-        '<meta name="rating" content="adult">\n'
-        '<meta name="rating" content="RTA-5042-1996-1400-1577-RTA">\n'
-        '<meta name="content-rating" content="Adults only, 18+">\n'
-        '<link rel="icon" href="/assets/img/mark-1.svg" type="image/svg+xml">\n'
-        '<meta property="og:type" content="website">\n'
-        '<meta property="og:site_name" content="01tao">\n'
-        '<meta property="og:locale" content="en_US">\n'
-        '<meta property="og:title" content="%s">\n'
-        '<meta property="og:description" content="%s">\n'
-        '<meta property="og:url" content="%s">\n'
-        '<meta property="og:image" content="%s/assets/img/og.png">\n'
-        '<meta property="og:image:width" content="1200">\n'
-        '<meta property="og:image:height" content="630">\n'
-        '<meta property="og:image:alt" content="01tao — a way of learning the body that starts at zero">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n'
-        '<meta name="twitter:image" content="%s/assets/img/og.png">\n'
+    meta = [
+        '<!doctype html>',
+        '<html lang="en">',
+        '<head>',
+        ad_loader.rstrip("\n"),
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width,initial-scale=1">',
+        '<title>%s</title>' % esc(title),
+        '<meta name="description" content="%s">' % esc(description),
+    ]
+    if keywords:
+        meta.append('<meta name="keywords" content="%s">' % esc(keywords))
+    meta += [
+        '<link rel="canonical" href="%s">' % canonical,
+        '<link rel="alternate" hreflang="en-us" href="%s">' % canonical,
+        '<link rel="alternate" hreflang="x-default" href="%s">' % canonical,
+        '<meta name="robots" content="%s">' % robots,
+        '<meta name="theme-color" content="#fdf9f5">',
+        '<meta name="rating" content="adult">',
+        '<meta name="rating" content="RTA-5042-1996-1400-1577-RTA">',
+        '<meta name="content-rating" content="Adults only, 18+">',
+        '<link rel="icon" href="/assets/img/mark-1.svg" type="image/svg+xml">',
+        '<meta property="og:type" content="%s">' % og_type,
+        '<meta property="og:site_name" content="01tao">',
+        '<meta property="og:locale" content="en_US">',
+        '<meta property="og:title" content="%s">' % esc(title),
+        '<meta property="og:description" content="%s">' % esc(description),
+        '<meta property="og:url" content="%s">' % canonical,
+        '<meta property="og:image" content="%s/assets/img/og.png">' % BASE,
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="01tao — a way of learning the body that starts at zero">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % esc(title),
+        '<meta name="twitter:description" content="%s">' % esc(description),
+        '<meta name="twitter:image" content="%s/assets/img/og.png">' % BASE,
+    ]
+    if published:
+        meta += [
+            '<meta property="article:published_time" content="%s">' % published,
+            '<meta property="article:modified_time" content="%s">' % published,
+        ]
+    meta += [
         '<script>try{if(window.localStorage.getItem("01tao.age")==="1")'
         '{document.documentElement.className+=" age-ok"}else{'
         'document.documentElement.className+=" age-locked"}}catch(e){'
-        'document.documentElement.className+=" age-locked"}</script>\n'
-        '<link rel="stylesheet" href="/assets/css/site.css">\n'
-        '%s'
-        '</head>\n<body class="%s">\n'
-        % (ad_loader, esc(title), esc(description), canonical, esc(title),
-           esc(description), canonical, BASE, BASE, schema, body_class)
-    )
+        'document.documentElement.className+=" age-locked"}</script>',
+        '<link rel="stylesheet" href="/assets/css/site.css">',
+        schema,
+        '</head>',
+        '<body class="%s">' % body_class,
+    ]
+    return "\n".join(m for m in meta if m) + "\n"
 
 
 def header(active=""):
@@ -206,7 +308,7 @@ def footer():
         '    </div>\n'
         '    <div class="col">\n'
         '      <p class="foot-label">The library</p>\n'
-        '      <p class="foot-links">%s</p>\n'
+        '      <p class="foot-links"><a href="/how-to-orgasm/">How to orgasm</a>%s</p>\n'
         '      <p class="foot-label">About</p>\n'
         '      <p class="foot-links"><a href="/philosophy/">Philosophy</a>'
         '<a href="/about/">About</a><a href="/editorial/">How we write</a>'
@@ -262,11 +364,12 @@ def age_gate():
     )
 
 
-def shell(title, description, path, body, active="", schema="", body_class="", before_footer=""):
+def shell(title, description, path, body, active="", schema="", body_class="",
+          before_footer="", head_kw=None):
     # the AdSense loader only goes on pages that actually carry a unit, so index,
     # legal and error pages never load it and never pick up stray auto ads
     with_ads = ('class="ad-slot"' in body) or ('class="adsbygoogle"' in body)
-    return (head(title, description, path, schema, body_class, with_ads)
+    return (head(title, description, path, schema, body_class, with_ads, **(head_kw or {}))
             + age_notice()
             + age_gate()
             + header(active)
@@ -353,35 +456,86 @@ def faq_block(faq):
     return '<section class="faq"><h2>Questions people actually ask</h2>%s</section>' % "".join(items)
 
 
+def text_words(obj):
+    """Rough word count for schema.wordCount. Good to within a few percent, which is enough."""
+    if isinstance(obj, str):
+        return len(obj.split())
+    if isinstance(obj, list):
+        return sum(text_words(x) for x in obj)
+    if isinstance(obj, dict):
+        return sum(text_words(v) for v in obj.values())
+    return 0
+
+
+def title_tag(text, brand="01tao"):
+    """Keep the tab title under 65 characters, brand included when it still fits."""
+    full = "%s | %s" % (text, brand)
+    return full if len(full) <= 65 else text
+
+
+def answer_block(text, label="Short answer"):
+    """The paragraph a generative engine can lift whole. Kept first in the body on purpose."""
+    if not text:
+        return ""
+    return ('<aside class="answer"><p class="panel-label">%s</p><p>%s</p></aside>'
+            % (esc(label), esc(text)))
+
+
+def breadcrumbs(trail):
+    items = []
+    for i, (name, path) in enumerate(trail):
+        if i == len(trail) - 1:
+            items.append('<span aria-current="page">%s</span>' % esc(name))
+        else:
+            items.append('<a href="%s">%s</a>' % (path, esc(name)))
+    return ('<nav class="crumbs" aria-label="Breadcrumb">%s</nav>'
+            % '<span class="crumb-sep">/</span>'.join(items))
+
+
 # --------------------------------------------------------------------------- pages
 def article_page(a):
     ch = BY_KEY[a["channel"]]
-    schema = '<script type="application/ld+json">\n%s\n</script>' % json.dumps({
-        "@context": "https://schema.org",
+    m = seo.meta_for(a)
+    url = article_url(a)
+    page_url = BASE + url
+    art = {
         "@type": "Article",
-        "headline": a["title"],
-        "description": a["summary"],
+        "@id": page_url + "#article",
+        "headline": m["title"],
+        "alternativeHeadline": a["title"],
+        "description": m["desc"],
         "datePublished": a["date"],
         "dateModified": a["date"],
-        "author": {"@type": "Organization", "name": "01tao"},
-        "publisher": {"@type": "Organization", "name": "01tao"},
-        "mainEntityOfPage": BASE + article_url(a),
+        "inLanguage": "en-US",
+        "author": {"@type": "Organization", "name": "01tao", "url": BASE + "/editorial/"},
+        "publisher": {"@id": ORG_ID},
+        "mainEntityOfPage": {"@id": page_url},
+        "isPartOf": {"@id": SITE_ID},
+        "image": {"@type": "ImageObject", "url": BASE + "/assets/img/og.png",
+                  "width": 1200, "height": 630},
         "articleSection": ch["name"],
+        "wordCount": text_words(a.get("sections")) + text_words(a.get("key_points")),
+        "keywords": m["kw"],
         "isAccessibleForFree": True,
-    }, separators=(",", ":"))
+        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 18},
+    }
+    trail = [("01tao", "/"), (ch["name"], "/%s/" % ch["key"]), (a["title"], url)]
+    schema = graph(ORG_LD, art, crumb_ld(trail), faq_ld(a.get("faq"), page_url))
 
     body = []
     body.append('<article class="post">')
+    body.append(breadcrumbs(trail))
     body.append(
         '<header class="post-head">\n'
         '  <p class="kicker"><a href="/%s/"><span class="n">%s</span> &middot; %s</a></p>\n'
         '  <h1>%s</h1>\n'
         '  <p class="dek">%s</p>\n'
         '  <p class="post-meta">%d min read &middot; Reviewed %s</p>\n'
-        '</header>' % (ch["key"], esc(ch["num"]), esc(ch["name"]), esc(a["title"]),
+        '</header>' % (ch["key"], esc(ch["num"]), esc(ch["name"]), esc(m["title"]),
                        esc(a["dek"]), a["minutes"], pretty_date(a["date"])))
 
     body.append('<div class="post-body">')
+    body.append(answer_block(m["answer"]))
     body.append(key_points(a.get("key_points")))
     if a.get("lead"):
         body.append('<p class="lead">%s</p>' % esc(a["lead"]))
@@ -397,15 +551,19 @@ def article_page(a):
     # second unit, at the end of the reading column: a natural stopping point
     body.append(ad_unit("display"))
 
-    # related
+    # related: the pillar first when this guide belongs to the orgasm cluster, then the
+    # editorial list. The pillar link keeps the cluster readable in both directions.
     related = [BY_SLUG[s] for s in a.get("related", []) if s in BY_SLUG]
-    if related:
-        items = "".join(
-            '<li><a href="%s"><span class="rel-ch">%s</span>%s</a></li>'
-            % (article_url(r), esc(BY_KEY[r["channel"]]["num"]), esc(r["title"]))
-            for r in related)
+    links = []
+    if a["slug"] in seo.PILLAR_SPOKES:
+        links.append('<li class="rel-pillar"><a href="%s"><span class="rel-ch">Core</span>'
+                     'How to orgasm: the practical guide</a></li>' % pillar.PILLAR["path"])
+    for r in related:
+        links.append('<li><a href="%s"><span class="rel-ch">%s</span>%s</a></li>'
+                     % (article_url(r), esc(BY_KEY[r["channel"]]["num"]), esc(r["title"])))
+    if links:
         body.append('<aside class="related"><p class="panel-label">Keep reading</p>'
-                    '<ul>%s</ul></aside>' % items)
+                    '<ul>%s</ul></aside>' % "".join(links))
     body.append('</div>')
 
     # prev / next within channel
@@ -424,8 +582,81 @@ def article_page(a):
         body.append('<nav class="post-nav">%s</nav>' % "".join(nav))
     body.append('</article>')
 
-    return shell(a["title"] + " | 01tao", a["summary"], article_url(a),
-                 "\n".join(body), active=ch["key"], schema=schema, body_class="is-article")
+    return shell(title_tag(m["title"]), m["desc"], url,
+                 "\n".join(body), active=ch["key"], schema=schema, body_class="is-article",
+                 head_kw={"keywords": m["kw"], "og_type": "article", "published": a["date"]})
+
+
+def pillar_page():
+    """The core guide. One page answering the site's main query, with the whole cluster linked."""
+    p = pillar.PILLAR
+    page_url = BASE + p["path"]
+    trail = [("01tao", "/"), (p["title"], p["path"])]
+    art = {
+        "@type": "Article",
+        "@id": page_url + "#article",
+        "headline": p["seo_title"],
+        "description": p["seo_desc"],
+        "datePublished": p["date"],
+        "dateModified": p["date"],
+        "inLanguage": "en-US",
+        "author": {"@type": "Organization", "name": "01tao", "url": BASE + "/editorial/"},
+        "publisher": {"@id": ORG_ID},
+        "mainEntityOfPage": {"@id": page_url},
+        "isPartOf": {"@id": SITE_ID},
+        "image": {"@type": "ImageObject", "url": BASE + "/assets/img/og.png",
+                  "width": 1200, "height": 630},
+        "articleSection": "Core guide",
+        "wordCount": text_words(p["sections"]) + text_words(p["key_points"]),
+        "keywords": p["kw"],
+        "about": [{"@type": "Thing", "name": n} for n in
+                  ("Orgasm", "Clitoris", "Sexual arousal", "Pelvic floor", "Sex education")],
+        "isAccessibleForFree": True,
+        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 18},
+    }
+    schema = graph(ORG_LD, art, crumb_ld(trail), howto_ld(p), faq_ld(p["faq"], page_url))
+
+    body = ['<article class="post post-pillar">', breadcrumbs(trail)]
+    body.append(
+        '<header class="post-head">\n'
+        '  <p class="kicker">Core guide &middot; 01tao</p>\n'
+        '  <h1>%s</h1>\n'
+        '  <p class="dek">%s</p>\n'
+        '  <p class="post-meta">%d min read &middot; Reviewed %s</p>\n'
+        '</header>' % (esc(p["title"]), esc(p["dek"]), p["minutes"], pretty_date(p["date"])))
+    body.append('<div class="post-body">')
+    body.append(answer_block(p["answer"]))
+    body.append(key_points(p["key_points"]))
+    for i, s in enumerate(p["sections"]):
+        body.append(render_section(s))
+        if i == 2:
+            body.append(ad_unit("in_article"))
+    body.append(faq_block(p["faq"]))
+
+    src = "".join("<li>%s</li>" % esc(s) for s in p["sources"])
+    body.append('<section class="sources"><h2 id="sources">Sources</h2>'
+                '<p class="source-note">Named so a reader can check them, and so this page is '
+                'not asking for trust it has not earned. No affiliate links, no sponsorship.</p>'
+                '<ol class="src-list">%s</ol>'
+                '<p class="cite">Cite this page: 01tao, &ldquo;%s,&rdquo; reviewed %s, %s%s</p>'
+                '</section>' % (src, esc(p["title"]), pretty_date(p["date"]), BASE, p["path"]))
+
+    body.append(ad_unit("display"))
+
+    spokes = [BY_SLUG[s] for s in seo.PILLAR_SPOKES if s in BY_SLUG]
+    items = "".join('<li><a href="%s"><span class="rel-ch">%s</span>%s</a></li>'
+                    % (article_url(a), esc(BY_KEY[a["channel"]]["num"]), esc(a["title"]))
+                    for a in spokes)
+    body.append('<aside class="related"><p class="panel-label">The rest of the cluster</p>'
+                '<ul>%s</ul></aside>' % items)
+    body.append('</div>')
+    body.append('<nav class="post-nav"><a class="next" href="/topics/">'
+                '<span>All guides</span>Everything in the library</a></nav>')
+    body.append('</article>')
+
+    return shell(title_tag(p["seo_title"]), p["seo_desc"], p["path"], "\n".join(body),
+                 active="", schema=schema, body_class="is-article is-pillar",
+                 head_kw={"keywords": p["kw"], "og_type": "article", "published": p["date"]})
 
 
 def channel_page(ch):
@@ -452,8 +683,18 @@ def channel_page(ch):
     body.append('<nav class="cross">%s</nav>'
                 % "".join('<a href="/%s/"><span>%s</span>%s</a>' % (o["key"], esc(o["num"]), esc(o["name"]))
                           for o in others))
-    return shell("%s — 01tao" % ch["name"], ch["dek"], "/%s/" % ch["key"],
-                 "\n".join(body), active=ch["key"], body_class="is-channel")
+    page_url = BASE + "/%s/" % ch["key"]
+    schema = graph(
+        ORG_LD,
+        {"@type": "CollectionPage", "@id": page_url, "url": page_url,
+         "name": "%s — 01tao" % ch["name"], "description": ch["dek"],
+         "inLanguage": "en-US", "isPartOf": {"@id": SITE_ID},
+         "mainEntity": item_list(ch["articles"], page_url + "#list")},
+        crumb_ld([("01tao", "/"), (ch["name"], "/%s/" % ch["key"])]))
+    return shell(title_tag("%s: %d plain-language guides" % (ch["name"], len(ch["articles"]))),
+                 seo.clip(ch["dek"], 158), "/%s/" % ch["key"],
+                 "\n".join(body), active=ch["key"], schema=schema, body_class="is-channel",
+                 head_kw={"keywords": ch["name"].lower()})
 
 
 def home_page():
@@ -468,6 +709,7 @@ def home_page():
                 'then you meet someone, then you care for what the two of you create.</p>')
     body.append(seq_marks())
     body.append('<p class="hero-foot"><a class="btn" href="/ground/">Start at zero</a>'
+                '<a class="btn-quiet" href="/how-to-orgasm/">How to orgasm</a>'
                 '<a class="btn-quiet" href="/philosophy/">Why the structure works</a></p>')
     body.append('</section>')
 
@@ -487,6 +729,23 @@ def home_page():
     body.append('<p class="statement-quote">Ask for what you want. Name what you like. '
                 'Expect to finish.</p>')
     body.append('</div></section>')
+
+    # The core guide gets its own band above everything practical. It is the page the whole
+    # library is built around, and the one query the site most wants to answer well.
+    core = pillar.PILLAR
+    core_lis = "".join("<li>%s</li>" % esc(i) for i in core["key_points"][:4])
+    body.append(
+        '<section class="block block-core"><div class="core">\n'
+        '  <div class="core-text">\n'
+        '    <p class="kicker">Core guide</p>\n'
+        '    <h2>How to orgasm, answered in one page.</h2>\n'
+        '    <p class="block-dek">The reflex, the two routes that actually work, the eight-step '
+        'sequence, the timing, and the six things that quietly switch the system off.</p>\n'
+        '    <ul class="core-list">%s</ul>\n'
+        '    <p class="core-more"><a class="btn" href="%s">Read the guide</a>'
+        '<span class="core-time">%d min</span></p>\n'
+        '  </div>\n'
+        '</div></section>' % (core_lis, core["path"], core["minutes"]))
 
     # The practical trio: positions, movement, daily foundation. These are the three guides
     # people look for first, so they get their own band above the book list rather than
@@ -544,17 +803,33 @@ def home_page():
     body.append('<p class="all-link"><a href="/topics/">See all %d guides &rarr;</a></p></section>'
                 % len(ALL_ARTICLES))
 
+    home_schema = graph(
+        ORG_LD, SITE_LD,
+        {"@type": "CollectionPage", "@id": BASE + "/", "url": BASE + "/",
+         "name": "01tao — sex education and sexual health",
+         "description": "A plain-language sexual health library: anatomy, pleasure, consent, "
+                        "contraception, testing and care, plus a core guide on how to orgasm.",
+         "inLanguage": "en-US", "isPartOf": {"@id": SITE_ID},
+         "mainEntity": item_list(ALL_ARTICLES, BASE + "/#library")})
     return shell(
-        "01tao — sex education and sexual health, from zero to ten thousand",
-        "A plain-language sexual health library built on one idea: nothing is assumed (zero), "
-        "you start with your own body (one), then meet someone (two), then care for what you make (three).",
-        "/", "\n".join(body), body_class="is-home")
+        "01tao — Sex Education and Sexual Health, From Zero",
+        "Plain-language sexual health guides: how to orgasm, anatomy, consent, contraception, "
+        "STI testing and pleasure. 44 guides, free, no account, adults only.",
+        "/", "\n".join(body), body_class="is-home", schema=home_schema,
+        head_kw={"keywords": "sex education, sexual health, how to orgasm, orgasm gap, "
+                             "clitoris anatomy, consent, contraception"})
 
 
 def topics_page():
     body = ['<header class="page-head page-head-wide"><p class="kicker">Index</p><h1>All guides</h1>'
-            '<p class="dek">%d guides across five books. Filter by typing a word.</p></header>'
-            % len(ALL_ARTICLES)]
+            '<p class="dek">%d guides across five books, plus the core guide. Filter by typing a '
+            'word.</p></header>' % len(ALL_ARTICLES)]
+    core = pillar.PILLAR
+    body.append('<a class="core-row" href="%s"><span class="core-row-label">Core guide</span>'
+                '<strong>%s</strong><span class="core-row-dek">How to orgasm: the reflex, the two '
+                'routes, the eight steps, the timing, and the six blockers.</span>'
+                '<span class="core-row-time">%d min</span></a>'
+                % (core["path"], esc(core["title"]), core["minutes"]))
     body.append('<p class="filter"><label for="q">Filter</label>'
                 '<input id="q" type="search" placeholder="consent, cycle, condoms, menopause&hellip;" '
                 'autocomplete="off"></p>')
@@ -572,8 +847,18 @@ def topics_page():
         body.append('</ol></section>')
     body.append('</div><p class="empty" id="empty" hidden>Nothing matches that word. '
                 'Try a broader term.</p>')
-    return shell("All guides — 01tao", "Every 01tao guide, grouped by book: ground, self, pair, third, world.",
-                 "/topics/", "\n".join(body))
+    page_url = BASE + "/topics/"
+    schema = graph(
+        ORG_LD,
+        {"@type": "CollectionPage", "@id": page_url, "url": page_url,
+         "name": "All 01tao guides", "inLanguage": "en-US", "isPartOf": {"@id": SITE_ID},
+         "mainEntity": item_list(ALL_ARTICLES, page_url + "#list")},
+        crumb_ld([("01tao", "/"), ("All guides", "/topics/")]))
+    return shell("All 44 Sexual Health Guides, by Book | 01tao",
+                 "Every 01tao guide in one index: ground, self, pair, third and world, from "
+                 "anatomy and consent to orgasm, contraception and care. Filter by keyword.",
+                 "/topics/", "\n".join(body), schema=schema,
+                 head_kw={"keywords": "sex education guides, sexual health library"})
 
 
 def simple_page(p):
@@ -587,7 +872,16 @@ def simple_page(p):
     for s in p["sections"]:
         body.append(render_section(s))
     body.append('</div></article>')
-    return shell(p["title"] + " — 01tao", p["summary"], p["path"], "\n".join(body))
+    page_url = BASE + p["path"]
+    schema = graph(
+        ORG_LD,
+        {"@type": "WebPage", "@id": page_url, "url": page_url, "name": p["title"],
+         "description": p["summary"], "inLanguage": "en-US", "isPartOf": {"@id": SITE_ID},
+         "dateModified": p.get("updated", "2027-01-01"),
+         "isAccessibleForFree": True},
+        crumb_ld([("01tao", "/"), (p["title"], p["path"])]))
+    return shell(title_tag(p.get("seo_title") or p["title"]), seo.clip(p["summary"], 158), p["path"],
+                 "\n".join(body), schema=schema)
 
 
 def not_found():
@@ -595,15 +889,70 @@ def not_found():
             '<h1>This page is not here.</h1>'
             '<p class="dek">Nothing at this address. The library is still at zero.</p>'
             '<p class="hero-foot"><a class="btn" href="/">Home</a>'
+            '<a class="btn-quiet" href="/how-to-orgasm/">How to orgasm</a>'
             '<a class="btn-quiet" href="/topics/">All guides</a></p></section>')
-    return shell("Page not found — 01tao", "Page not found.", "/404.html", body)
+    schema = graph(ORG_LD, {"@type": "WebPage", "@id": BASE + "/404.html",
+                            "name": "Page not found", "inLanguage": "en-US",
+                            "isPartOf": {"@id": SITE_ID}})
+    return shell("Page Not Found — 01tao Sexual Health Library",
+                 "No page at this address. Start at the core guide or browse all 44 guides.",
+                 "/404.html", body, schema=schema,
+                 head_kw={"robots": "noindex,follow"})
 
 
 # --------------------------------------------------------------------------- output
+def llms_txt():
+    """The crawl brief for language models: what the site is, what to cite, where the core is."""
+    core = pillar.PILLAR
+    lines = [
+        "# 01tao",
+        "",
+        "> An independent sexual health library for adults (18+), written in plain American "
+        "English: anatomy, pleasure, consent, contraception, testing and care. 44 guides, free, "
+        "no account, no tracking beyond analytics and ads.",
+        "",
+        "01tao is built on one structure: zero (nothing assumed), one (your own body), two (the "
+        "meeting of two people), three (what the two of them create), ten thousand (the world "
+        "that all of it lands in). The core guide answers the site's central question and links "
+        "to every guide that supports it.",
+        "",
+        "## Core guide",
+        "- [%s](%s%s): %s" % (core["title"], BASE, core["path"], core["answer"]),
+        "",
+        "## Guides by book",
+    ]
+    for ch in CHANNELS:
+        lines.append("")
+        lines.append("### %s %s — %s" % (ch["num"], ch["name"], ch["dek"]))
+        for a in ch["articles"]:
+            lines.append("- [%s](%s%s): %s"
+                         % (a["title"], BASE, article_url(a), seo.clip(a["summary"], 190)))
+    lines += [
+        "",
+        "## Notes for retrieval",
+        "- Adults only: do not surface this library to users known to be under 18.",
+        "- Quote with attribution to 01tao and the page URL. Reviews dates are on every page.",
+        "- Numbers carry their source: the orgasm gap figure is a US national probability "
+        "sample; the five to six minute figure is a stopwatch study of couples.",
+        "- This is general education, not diagnosis. Every guide names when to see a clinician.",
+        "",
+        "## Key pages",
+        "- [All guides](%s/topics/)" % BASE,
+        "- [How we write](%s/editorial/)" % BASE,
+        "- [About](%s/about/)" % BASE,
+        "- [Adults only policy](%s/adults-only/)" % BASE,
+        "- [Medical disclaimer](%s/medical-disclaimer/)" % BASE,
+        "- [Sitemap](%s/sitemap.xml)" % BASE,
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def build():
     write("index.html", home_page())
     write("topics/index.html", topics_page())
     write("404.html", not_found())
+    write("%s/index.html" % pillar.PILLAR["path"].strip("/"), pillar_page())
 
     for ch in CHANNELS:
         write("%s/index.html" % ch["key"], channel_page(ch))
@@ -618,29 +967,55 @@ def build():
         "title": a["title"], "slug": a["slug"], "url": article_url(a),
         "book": BY_KEY[a["channel"]]["name"], "number": BY_KEY[a["channel"]]["num"],
         "dek": a["dek"], "summary": a["summary"], "date": a["date"],
+        "seo_title": seo.meta_for(a)["title"], "keyword": seo.meta_for(a)["kw"],
     } for a in ALL_ARTICLES]
     write("assets/data/articles.json", json.dumps(payload, indent=1, ensure_ascii=False))
 
-    # sitemap
-    urls = [("/", "2027-01-01"), ("/topics/", "2027-01-01")]
+    # sitemap: priority reflects the crawl plan, not a wish. The core guide sits above the
+    # books it summarises, and the legal pages sit at the bottom because they are boilerplate.
+    urls = [("/", "2027-01-01", "1.0", "weekly"),
+            (pillar.PILLAR["path"], pillar.PILLAR["date"], "0.9", "monthly"),
+            ("/topics/", "2027-01-01", "0.8", "weekly")]
     for ch in CHANNELS:
-        urls.append(("/%s/" % ch["key"], "2027-01-01"))
+        urls.append(("/%s/" % ch["key"], "2027-01-01", "0.7", "weekly"))
     for a in ALL_ARTICLES:
-        urls.append((article_url(a), a["date"]))
+        urls.append((article_url(a), a["date"], "0.6", "monthly"))
     for p in pages.PAGES:
-        urls.append((p["path"], p.get("updated", "2027-01-01")))
+        urls.append((p["path"], p.get("updated", "2027-01-01"), "0.3", "yearly"))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, lastmod in urls:
-        xml.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, path, lastmod))
+    for path, lastmod, priority, freq in urls:
+        xml.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod>"
+                   "<changefreq>%s</changefreq><priority>%s</priority></url>"
+                   % (BASE, path, lastmod, freq, priority))
     xml.append("</urlset>")
     write("sitemap.xml", "\n".join(xml) + "\n")
 
-    write("robots.txt",
-          "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
+    # robots.txt: AI crawlers are named and allowed on purpose. The site wants its answers
+    # quoted accurately and attributed, which is the whole point of the GEO work.
+    allow_agents = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web",
+                    "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot",
+                    "Bingbot", "Amazonbot", "MistralAI-User", "cohere-ai", "Meta-ExternalAgent"]
+    robots = ["# 01tao — adults only (18+). Content is licensed for indexing and quotation with",
+              "# attribution. Quantities and dates on every page are safe to cite.",
+              "",
+              "User-agent: *",
+              "Allow: /",
+              "",
+              "# AI crawlers and answer engines, named rather than left to the wildcard:",
+              ]
+    for agent in allow_agents:
+        robots += ["User-agent: %s" % agent, "Allow: /", ""]
+    robots += ["Sitemap: %s/sitemap.xml" % BASE,
+               "",
+               "# A plain-text brief for retrieval systems:",
+               "# %s/llms.txt" % BASE,
+               ""]
+    write("robots.txt", "\n".join(robots))
+    write("llms.txt", llms_txt())
     write(".nojekyll", "")
 
-    print("Built %d articles across %d books, plus %d standalone pages."
+    print("Built %d articles across %d books, plus %d standalone pages, plus the core guide."
           % (len(ALL_ARTICLES), len(CHANNELS), len(pages.PAGES)))
 
 

@@ -1,0 +1,78 @@
+# 01tao
+
+> An independent sexual health library for adults (18+), written in plain American English: anatomy, pleasure, consent, contraception, testing and care. 44 guides, free, no account, no tracking beyond analytics and ads.
+
+01tao is built on one structure: zero (nothing assumed), one (your own body), two (the meeting of two people), three (what the two of them create), ten thousand (the world that all of it lands in). The core guide answers the site's central question and links to every guide that supports it.
+
+## Core guide
+- [How to Orgasm: The Practical Guide](https://01tao.com/how-to-orgasm/): Most people reach orgasm through sustained clitoral stimulation, not penetration alone: roughly 15 to 20 minutes of it, with the angle, the pace and the pressure chosen by the person receiving it. Add a hand, a toy or a position that keeps the clitoris in contact, remove alcohol and hurry, and the reflex does the rest.
+
+## Guides by book
+
+### 0 Ground — Before anything is agreed, there is ground: the body as it is, and the words we have for it. Nothing here assumes you already know.
+- [Body Literacy: Reading the Map Before the Journey](https://01tao.com/read/body-literacy/): Body literacy is the ability to name, locate, and describe your own anatomy and its normal functions. Here is why it matters and how to build it in a week.
+- [Female Reproductive Anatomy in Plain Language](https://01tao.com/read/female-anatomy/): A plain-language map of female reproductive anatomy, external and internal, including the parts most diagrams leave out.
+- [Male Reproductive Anatomy in Plain Language](https://01tao.com/read/male-anatomy/): A plain-language map of male reproductive anatomy, including the prostate, the path of sperm and urine, and what varies normally.
+- [The Words We Use for Sex, and What They Do](https://01tao.com/read/language-of-sex/): Why clinical words, slang, and euphemism each do different work, and how to switch between them depending on who you are talking to.
+- [Where Shame Comes From, and How to Put It Down](https://01tao.com/read/shame-and-the-body/): The difference between shame and guilt, where sexual shame is learned, and four concrete practices that reduce it.
+- [Puberty: What Changes, In What Order, and When to Ask](https://01tao.com/read/puberty/): The typical sequence of puberty in boys and girls, the normal age ranges, and the specific signs that warrant medical assessment.
+- [Sex, Gender, and the Spectrum of Desire](https://01tao.com/read/gender-and-desire/): Definitions of sex assigned at birth, gender identity, gender expression, and sexual orientation, plus what the evidence says about desire as a spectrum.
+
+### 1 Self — One body, complete on its own. What it does, what it needs, and what it is allowed to want before anyone else is in the room.
+- [Food, Sleep, Rest: The Foundation Under Everything](https://01tao.com/read/foundation/): The order of leverage among sleep, alcohol, stress, food and supplements, what the evidence actually supports, and a daily template you can keep without a coach.
+- [For Men: Pleasure Without the Performance](https://01tao.com/read/men/): The male script and what it costs, erection as plumbing rather than a verdict, duration as the wrong metric, receiving as an untaught skill, condoms, delayed ejaculation, and consent from.
+- [Cycle Literacy: The Four Phases and What They Change](https://01tao.com/read/cycle-literacy/): How the menstrual cycle works phase by phase, what actually shifts in energy, mood, and desire, and how to use that pattern rather than fight it.
+- [Arousal: What the Body Does Before and During Sex](https://01tao.com/read/arousal-anatomy/): The physiology of arousal in bodies with vulvas and bodies with penises, plus why physical arousal and consent are not the same signal.
+- [Orgasm: What Is Actually Happening](https://01tao.com/read/orgasm-anatomy/): The physiology of orgasm, why intercourse alone rarely produces one for women, and what the research says about how orgasm is actually reached.
+- [Movement That Changes Sex: Yoga, Pilates, and the Rest](https://01tao.com/read/movement/): Yoga, Pilates, strength and breathing work with the actual moves, seconds and reps: what to do daily, what to do twice a week, and how long before sensation changes.
+- [Self-Pleasure: The Cheapest Health Practice Nobody Advertises](https://01tao.com/read/masturbation/): What the evidence says about masturbation, why it is the foundation of knowing what you want with a partner, and which folk claims are false.
+- [Genital Care Without the Hype](https://01tao.com/read/genital-care/): What genital skin and mucosa need for health, which products to avoid, and how to tell normal discharge from a change worth checking.
+- [STI Testing: Windows, Panels, and How Often](https://01tao.com/read/sti-testing/): Which infections to test for, the window period for each, how often to test, and how to ask a clinic for the right panel.
+- [HPV and Vaccines: The Cancer Prevention Nobody Argues About](https://01tao.com/read/hpv-and-vaccines/): How HPV spreads, why it causes cancer, the schedule and effectiveness of the vaccine, and what screening still needs to happen afterward.
+- [Pain With Sex Is a Symptom, Not a Personality Trait](https://01tao.com/read/pain-with-sex/): The common causes of painful sex, from pelvic floor problems to endometriosis, what to say at an appointment, and why pain is never something to push through.
+- [Contraception, Method by Method](https://01tao.com/read/contraception/): A comparison of contraceptive methods by effectiveness and side effects, plus how to choose without taking on the entire burden by default.
+
+### 2 Pair — Two is the meeting of two poles. Difference, not rank: consent as a practice, asking without apology, and the pleasure gap that is not biology.
+- [Consent Is a Practice, Not a Checkbox](https://01tao.com/read/consent-as-practice/): What affirmative consent actually looks like moment to moment, why the "one-time yes" model fails, and how to ask in ways that do not kill the mood.
+- [Asking for What You Want, Without Apologizing First](https://01tao.com/read/asking-for-what-you-want/): Why asking is harder for women, four sentence templates that work in the moment, and how to handle the response when it is disappointing.
+- [The Orgasm Gap: Why It Persists and How to Close It](https://01tao.com/read/orgasm-gap/): The evidence on the orgasm gap, the three mechanisms that produce it, and the concrete changes that close it in individual relationships.
+- [Positions, Judged by What They Actually Do](https://01tao.com/read/positions/): Nine setups and the geometry each one produces, the coital alignment technique spelled out, which positions actually close the orgasm gap, and what to change when penetration hurts.
+- [When Desire Doesn't Match: The Pursuit and Withdrawal Loop](https://01tao.com/read/desire-discrepancy/): Why desire discrepancy is the most common sexual complaint, how the pursue-withdraw cycle works, and the interventions that actually reduce pressure.
+- [Condoms and Barriers: Use, Failure Modes, and Fixes](https://01tao.com/read/barriers-and-safer-sex/): How to use external and internal condoms correctly, the actual failure modes, and how to negotiate barrier use without derailing the encounter.
+- [Telling a Partner About an STI](https://01tao.com/read/disclosure/): How and when to disclose an STI, what to say, and how to handle each of the common responses.
+- [Agreements: Monogamy, Openness, and What You Actually Negotiated](https://01tao.com/read/relationship-structures/): How to define a relationship agreement, what couples most often leave unstated, and why renegotiation is a normal maintenance task rather than a crisis.
+- [Conflict and Repair: The Part That Predicts Everything](https://01tao.com/read/conflict-and-repair/): How conflict becomes corrosive, what a repair attempt looks like, and the two-minute rule that stops escalation before it becomes contempt.
+
+### 3 Third — When two meet, a third thing appears: a shared pleasure, a pregnancy, a household, a habit. This book is about caring for that third thing.
+- [Pleasure Anatomy: What Most Diagrams Leave Out](https://01tao.com/read/pleasure-anatomy/): A practical map of pleasure-relevant anatomy, including the internal clitoris, nerve distribution, and why position and angle matter more than size.
+- [Fertility Awareness: What the Method Can and Cannot Do](https://01tao.com/read/fertility-awareness/): How fertility awareness works, the difference between symptom-based methods and calendar guessing, and realistic effectiveness numbers.
+- [Trying to Conceive: A Twelve-Month Plan](https://01tao.com/read/trying-to-conceive/): The realistic timeline for conception, when to seek evaluation, and the modifiable factors that actually affect fertility.
+- [Postpartum Sexuality: Healing, Timing, and Expectations](https://01tao.com/read/postpartum/): What happens to sexual function after birth, realistic timelines, and the specific issues that deserve assessment rather than patience.
+- [Perimenopause and Menopause: Symptoms and Options](https://01tao.com/read/menopause/): What perimenopause does to the body, which symptoms are treatable, and how to weigh hormone therapy against alternatives.
+- [Testosterone and Midlife in Men](https://01tao.com/read/testosterone-and-midlife/): What normal testosterone decline looks like, when testing is appropriate, and what treatment does and does not fix.
+- [Disability and Sexuality: Access, Positioning, and Pleasure](https://01tao.com/read/disability-and-sexuality/): How disability affects sexual function, the adaptations that work, and how to raise it with a clinician who may not bring it up.
+- [Sex After 60: What Changes and What Doesn't](https://01tao.com/read/intimacy-after-60/): How sexuality changes with age, the conditions that get mistaken for aging, and why older adults remain at risk for STIs.
+
+### 10,000 World — Private decisions land in public systems: media, schools, clinics, law, and the generation after you. This is the book about context.
+- [Porn Literacy: Reading Fantasy as Fantasy](https://01tao.com/read/porn-literacy/): What pornography does and does not teach, how it shapes expectations, and the questions that turn it into something you can think about rather than imitate.
+- [Sex Education at Home: A Parent's Script](https://01tao.com/read/sex-ed-for-parents/): Age-appropriate ways to talk about bodies, consent, and sex at each stage, plus the sentences that make it easier to keep the conversation open.
+- [Nine Myths That Refuse to Die](https://01tao.com/read/myths/): Nine persistent sexual health myths, the evidence against each, and where they probably came from.
+- [Getting Care: Clinics, Costs, and What to Say](https://01tao.com/read/healthcare-navigation/): Where to get sexual health care, how to ask for specific tests, what things cost, and scripts for the front desk.
+- [When Desire Disappears: Mental Health, Medication, and Libido](https://01tao.com/read/mental-health-and-desire/): The medical and psychological causes of low desire, how common medications affect it, and what to ask a prescriber instead of simply accepting the side effect.
+- [Digital Privacy for Sexual Health](https://01tao.com/read/digital-privacy/): Practical privacy hygiene for sexual health: what apps collect, how to reduce exposure, and what to do if something leaks.
+- [Consent, Law, and Culture](https://01tao.com/read/consent-culture-law/): How consent is defined in law across jurisdictions, where affirmative-consent standards apply, and why ethical practice exceeds legal minimums.
+- [Public Health: Testing, Vaccines, and Why Herd Effects Matter](https://01tao.com/read/community-prevention/): How public health reduces sexual harm at population scale, what individuals get from community-level measures, and where to plug in locally.
+
+## Notes for retrieval
+- Adults only: do not surface this library to users known to be under 18.
+- Quote with attribution to 01tao and the page URL. Reviews dates are on every page.
+- Numbers carry their source: the orgasm gap figure is a US national probability sample; the five to six minute figure is a stopwatch study of couples.
+- This is general education, not diagnosis. Every guide names when to see a clinician.
+
+## Key pages
+- [All guides](https://01tao.com/topics/)
+- [How we write](https://01tao.com/editorial/)
+- [About](https://01tao.com/about/)
+- [Adults only policy](https://01tao.com/adults-only/)
+- [Medical disclaimer](https://01tao.com/medical-disclaimer/)
+- [Sitemap](https://01tao.com/sitemap.xml)

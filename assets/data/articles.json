@@ -7,7 +7,9 @@
   "number": "0",
   "dek": "Knowing what you have, where it is, and what it does is not a hobby. It is the prerequisite for consent, pleasure, and knowing when something is wrong.",
   "summary": "Body literacy is the ability to name, locate, and describe your own anatomy and its normal functions. Here is why it matters and how to build it in a week.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Body Literacy: Reading the Map Before the Journey",
+  "keyword": ""
  },
  {
   "title": "Female Reproductive Anatomy in Plain Language",
@@ -17,7 +19,9 @@
   "number": "0",
   "dek": "The vulva and the vagina are different structures. So are the clitoris and the clitoral glans. Getting this right changes medicine, pleasure, and self-knowledge.",
   "summary": "A plain-language map of female reproductive anatomy, external and internal, including the parts most diagrams leave out.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Female Anatomy: A Map, Not a Mystery",
+  "keyword": "female anatomy"
  },
  {
   "title": "Male Reproductive Anatomy in Plain Language",
@@ -27,7 +31,9 @@
   "number": "0",
   "dek": "Penis, scrotum, testes, prostate, and the plumbing in between, described the way a good clinician would describe it: plainly, and without euphemism.",
   "summary": "A plain-language map of male reproductive anatomy, including the prostate, the path of sperm and urine, and what varies normally.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Male Anatomy: Structure, Variation, and What It Means for Sex",
+  "keyword": "male anatomy"
  },
  {
   "title": "The Words We Use for Sex, and What They Do",
@@ -37,7 +43,9 @@
   "number": "0",
   "dek": "Vocabulary is not decoration. The words available to you decide what you can ask for, refuse, and describe to a doctor.",
   "summary": "Why clinical words, slang, and euphemism each do different work, and how to switch between them depending on who you are talking to.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "The Words We Use for Sex, and What They Do",
+  "keyword": ""
  },
  {
   "title": "Where Shame Comes From, and How to Put It Down",
@@ -47,7 +55,9 @@
   "number": "0",
   "dek": "Shame is not a moral signal about your body. It is a learned reflex, and learned reflexes can be unlearned with practice.",
   "summary": "The difference between shame and guilt, where sexual shame is learned, and four concrete practices that reduce it.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Where Shame Comes From, and How to Put It Down",
+  "keyword": ""
  },
  {
   "title": "Puberty: What Changes, In What Order, and When to Ask",
@@ -57,7 +67,9 @@
   "number": "0",
   "dek": "A timeline that is wide enough to be honest, plus the signs that mean the variation is worth a clinician's attention rather than a parent's worry.",
   "summary": "The typical sequence of puberty in boys and girls, the normal age ranges, and the specific signs that warrant medical assessment.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Puberty: What Changes, In What Order, and When to Ask",
+  "keyword": ""
  },
  {
   "title": "Sex, Gender, and the Spectrum of Desire",
@@ -67,7 +79,9 @@
   "number": "0",
   "dek": "Four different things get collapsed into one word. Untangling them makes the conversation shorter and much more accurate.",
   "summary": "Definitions of sex assigned at birth, gender identity, gender expression, and sexual orientation, plus what the evidence says about desire as a spectrum.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Sex, Gender, and the Spectrum of Desire",
+  "keyword": ""
  },
  {
   "title": "Food, Sleep, Rest: The Foundation Under Everything",
@@ -77,7 +91,9 @@
   "number": "1",
   "dek": "No supplement improves sex more than eight hours of sleep, and nothing flattens desire faster than a bottle of wine at eleven at night and a 6 a.m. alarm.",
   "summary": "The order of leverage among sleep, alcohol, stress, food and supplements, what the evidence actually supports, and a daily template you can keep without a coach.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Sleep, Food, Alcohol: What Actually Affects Sex Drive",
+  "keyword": "what affects sex drive"
  },
  {
   "title": "For Men: Pleasure Without the Performance",
@@ -87,7 +103,9 @@
   "number": "1",
   "dek": "The script handed to men is a three-part test: hard, long, and she comes. It is a bad test, it makes sex into an exam, and it is the reason a great deal of sex is anxious rather than good.",
   "summary": "The male script and what it costs, erection as plumbing rather than a verdict, duration as the wrong metric, receiving as an untaught skill, condoms, delayed ejaculation, and consent from the inside.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Male Orgasm and Pleasure Without the Performance",
+  "keyword": "male orgasm"
  },
  {
   "title": "Cycle Literacy: The Four Phases and What They Change",
@@ -97,7 +115,9 @@
   "number": "1",
   "dek": "Energy, appetite, desire, and mood move with the cycle. Treating that as a fluctuation you can plan around beats treating it as a personal failing.",
   "summary": "How the menstrual cycle works phase by phase, what actually shifts in energy, mood, and desire, and how to use that pattern rather than fight it.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Cycle Literacy: The Four Phases and What They Change",
+  "keyword": ""
  },
  {
   "title": "Arousal: What the Body Does Before and During Sex",
@@ -107,7 +127,9 @@
   "number": "1",
   "dek": "Arousal is a blood-flow event and a nervous-system event. Understanding both explains why the body sometimes disagrees with the mind, and why that is not a lie.",
   "summary": "The physiology of arousal in bodies with vulvas and bodies with penises, plus why physical arousal and consent are not the same signal.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Sexual Arousal: How the Response Cycle Really Works",
+  "keyword": "sexual arousal"
  },
  {
   "title": "Orgasm: What Is Actually Happening",
@@ -117,7 +139,9 @@
   "number": "1",
   "dek": "A reflex, not a performance. And the reason most women need clitoral stimulation is anatomy, not difficulty.",
   "summary": "The physiology of orgasm, why intercourse alone rarely produces one for women, and what the research says about how orgasm is actually reached.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "What Happens During an Orgasm, Second by Second",
+  "keyword": "what happens during an orgasm"
  },
  {
   "title": "Movement That Changes Sex: Yoga, Pilates, and the Rest",
@@ -127,7 +151,9 @@
   "number": "1",
   "dek": "Blood flow, hip mobility, a pelvic floor that can both grip and let go, and a breath you can slow down on purpose. That is the whole list, and every item is trainable.",
   "summary": "Yoga, Pilates, strength and breathing work with the actual moves, seconds and reps: what to do daily, what to do twice a week, and how long before sensation changes.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Pelvic Floor Exercises for Better Sex: Yoga and Pilates",
+  "keyword": "pelvic floor exercises for better sex"
  },
  {
   "title": "Self-Pleasure: The Cheapest Health Practice Nobody Advertises",
@@ -137,7 +163,9 @@
   "number": "1",
   "dek": "It is how you learn what works, it has documented benefits, and no amount of it causes the harms folklore claims.",
   "summary": "What the evidence says about masturbation, why it is the foundation of knowing what you want with a partner, and which folk claims are false.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "How to Masturbate: Learning Your Own Body First",
+  "keyword": "how to masturbate"
  },
  {
   "title": "Genital Care Without the Hype",
@@ -147,7 +175,9 @@
   "number": "1",
   "dek": "The industry sells a problem that mostly does not exist. Here is what the tissue actually needs.",
   "summary": "What genital skin and mucosa need for health, which products to avoid, and how to tell normal discharge from a change worth checking.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Genital Care Without the Hype",
+  "keyword": ""
  },
  {
   "title": "STI Testing: Windows, Panels, and How Often",
@@ -157,7 +187,9 @@
   "number": "1",
   "dek": "\"I got tested\" is not one thing. The window period, the panel, and the site swabbed all change what a result means.",
   "summary": "Which infections to test for, the window period for each, how often to test, and how to ask a clinic for the right panel.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "STI Testing: What to Get, When, and What It Costs",
+  "keyword": "STI testing"
  },
  {
   "title": "HPV and Vaccines: The Cancer Prevention Nobody Argues About",
@@ -167,7 +199,9 @@
   "number": "1",
   "dek": "One virus accounts for nearly all cervical cancer. One vaccine prevents most of it. The only real obstacle is the conversation.",
   "summary": "How HPV spreads, why it causes cancer, the schedule and effectiveness of the vaccine, and what screening still needs to happen afterward.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "HPV and Vaccines: The Cancer Prevention Nobody Argues About",
+  "keyword": ""
  },
  {
   "title": "Pain With Sex Is a Symptom, Not a Personality Trait",
@@ -177,7 +211,9 @@
   "number": "1",
   "dek": "Thirty different causes, several effective treatments, and a century of women being told to relax. The correct response to pain is investigation.",
   "summary": "The common causes of painful sex, from pelvic floor problems to endometriosis, what to say at an appointment, and why pain is never something to push through.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Pain During Sex: Causes and What to Do About It",
+  "keyword": "pain during sex"
  },
  {
   "title": "Contraception, Method by Method",
@@ -187,7 +223,9 @@
   "number": "1",
   "dek": "Effectiveness, side effects, and the question most comparisons skip: who is taking the risk, and who decided that.",
   "summary": "A comparison of contraceptive methods by effectiveness and side effects, plus how to choose without taking on the entire burden by default.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Birth Control Options Compared, With Failure Rates",
+  "keyword": "birth control options"
  },
  {
   "title": "Consent Is a Practice, Not a Checkbox",
@@ -197,7 +235,9 @@
   "number": "2",
   "dek": "One yes at the start of an evening does not cover the rest of it. Consent is a continuous conversation, and it is the mechanism that keeps two people equal.",
   "summary": "What affirmative consent actually looks like moment to moment, why the \"one-time yes\" model fails, and how to ask in ways that do not kill the mood.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Consent as a Practice, Not a Formality",
+  "keyword": "consent"
  },
  {
   "title": "Asking for What You Want, Without Apologizing First",
@@ -207,7 +247,9 @@
   "number": "2",
   "dek": "Many women can describe what they want and still cannot say it out loud to the person in the room. That gap has a fix, and it is mechanical.",
   "summary": "Why asking is harder for women, four sentence templates that work in the moment, and how to handle the response when it is disappointing.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "How to Ask for What You Want in Bed, in Four Words",
+  "keyword": "how to ask for what you want in bed"
  },
  {
   "title": "The Orgasm Gap: Why It Persists and How to Close It",
@@ -217,7 +259,9 @@
   "number": "2",
   "dek": "Roughly nine in ten men usually orgasm during partnered sex. For women the figure is closer to six in ten. Nothing about that is biological.",
   "summary": "The evidence on the orgasm gap, the three mechanisms that produce it, and the concrete changes that close it in individual relationships.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "The Orgasm Gap: What the Data Actually Shows",
+  "keyword": "orgasm gap"
  },
  {
   "title": "Positions, Judged by What They Actually Do",
@@ -227,7 +271,9 @@
   "number": "2",
   "dek": "A position is not a difficulty setting. It is a set of angles, and the angles decide whether the clitoris is part of the conversation at all.",
   "summary": "Nine setups and the geometry each one produces, the coital alignment technique spelled out, which positions actually close the orgasm gap, and what to change when penetration hurts.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Best Sex Positions for Female Orgasm, Ranked",
+  "keyword": "best sex positions for female orgasm"
  },
  {
   "title": "When Desire Doesn't Match: The Pursuit and Withdrawal Loop",
@@ -237,7 +283,9 @@
   "number": "2",
   "dek": "One partner wants more, one wants less, and both start behaving in ways that make it worse. The loop is predictable and it is breakable.",
   "summary": "Why desire discrepancy is the most common sexual complaint, how the pursue-withdraw cycle works, and the interventions that actually reduce pressure.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Mismatched Libido: When One Wants More Than the Other",
+  "keyword": "mismatched libido"
  },
  {
   "title": "Condoms and Barriers: Use, Failure Modes, and Fixes",
@@ -247,7 +295,9 @@
   "number": "2",
   "dek": "Condoms fail for about five boring reasons. Fix the reasons and the failure rate collapses.",
   "summary": "How to use external and internal condoms correctly, the actual failure modes, and how to negotiate barrier use without derailing the encounter.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Condoms and Barriers: Use, Failure Modes, and Fixes",
+  "keyword": ""
  },
  {
   "title": "Telling a Partner About an STI",
@@ -257,7 +307,9 @@
   "number": "2",
   "dek": "The conversation has a shape. Learn the shape and it stops being the worst part.",
   "summary": "How and when to disclose an STI, what to say, and how to handle each of the common responses.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Telling a Partner About an STI",
+  "keyword": ""
  },
  {
   "title": "Agreements: Monogamy, Openness, and What You Actually Negotiated",
@@ -267,7 +319,9 @@
   "number": "2",
   "dek": "Most couples never state their agreement out loud. They inherit one, and then discover the details were never defined.",
   "summary": "How to define a relationship agreement, what couples most often leave unstated, and why renegotiation is a normal maintenance task rather than a crisis.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Agreements: Monogamy, Openness, and What You Actually Negotiated",
+  "keyword": ""
  },
  {
   "title": "Conflict and Repair: The Part That Predicts Everything",
@@ -277,7 +331,9 @@
   "number": "2",
   "dek": "Couples do not fail because they fight. They fail because repair attempts fail. Repair is a skill with a measurable success rate.",
   "summary": "How conflict becomes corrosive, what a repair attempt looks like, and the two-minute rule that stops escalation before it becomes contempt.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Conflict and Repair: The Part That Predicts Everything",
+  "keyword": ""
  },
  {
   "title": "Pleasure Anatomy: What Most Diagrams Leave Out",
@@ -287,7 +343,9 @@
   "number": "3",
   "dek": "The clitoris has legs, the inner two-thirds of the vagina is sparsely innervated, and the angle matters more than the depth. None of this is exotic; it is just omitted.",
   "summary": "A practical map of pleasure-relevant anatomy, including the internal clitoris, nerve distribution, and why position and angle matter more than size.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Clitoris Anatomy: The Map Most People Were Never Given",
+  "keyword": "clitoris anatomy"
  },
  {
   "title": "Fertility Awareness: What the Method Can and Cannot Do",
@@ -297,7 +355,9 @@
   "number": "3",
   "dek": "Fertility awareness is real science used badly by most of its advocates. Here is the version that matches the evidence.",
   "summary": "How fertility awareness works, the difference between symptom-based methods and calendar guessing, and realistic effectiveness numbers.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Fertility Awareness: What the Method Can and Cannot Do",
+  "keyword": ""
  },
  {
   "title": "Trying to Conceive: A Twelve-Month Plan",
@@ -307,7 +367,9 @@
   "number": "3",
   "dek": "Most couples conceive within a year without help. Knowing what \"normal\" looks like prevents a lot of unnecessary panic and a lot of unnecessary delay.",
   "summary": "The realistic timeline for conception, when to seek evaluation, and the modifiable factors that actually affect fertility.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Trying to Conceive: A Twelve-Month Plan",
+  "keyword": ""
  },
  {
   "title": "Postpartum Sexuality: Healing, Timing, and Expectations",
@@ -317,7 +379,9 @@
   "number": "3",
   "dek": "The six-week rule is about wound healing, not readiness. Most people need longer, and that is not a sign of a problem.",
   "summary": "What happens to sexual function after birth, realistic timelines, and the specific issues that deserve assessment rather than patience.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Postpartum Sexuality: Healing, Timing, and Expectations",
+  "keyword": ""
  },
  {
   "title": "Perimenopause and Menopause: Symptoms and Options",
@@ -327,7 +391,9 @@
   "number": "3",
   "dek": "The transition starts years before the last period, and the treatment that works best is still the one most often avoided out of old fear.",
   "summary": "What perimenopause does to the body, which symptoms are treatable, and how to weigh hormone therapy against alternatives.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Sex During Menopause: What Changes and What Helps",
+  "keyword": "sex during menopause"
  },
  {
   "title": "Testosterone and Midlife in Men",
@@ -337,7 +403,9 @@
   "number": "3",
   "dek": "Testosterone does decline with age, but slowly. Most midlife tiredness is not low testosterone, and the supplement market depends on that confusion.",
   "summary": "What normal testosterone decline looks like, when testing is appropriate, and what treatment does and does not fix.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Testosterone and Midlife in Men",
+  "keyword": ""
  },
  {
   "title": "Disability and Sexuality: Access, Positioning, and Pleasure",
@@ -347,7 +415,9 @@
   "number": "3",
   "dek": "Disability changes logistics, not desire. Almost everything that gets called impossible is a design problem with a solution.",
   "summary": "How disability affects sexual function, the adaptations that work, and how to raise it with a clinician who may not bring it up.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Disability and Sexuality: Access, Positioning, and Pleasure",
+  "keyword": ""
  },
  {
   "title": "Sex After 60: What Changes and What Doesn't",
@@ -357,7 +427,9 @@
   "number": "3",
   "dek": "The frequency statistics drop. The capacity does not, unless something treatable is being left untreated.",
   "summary": "How sexuality changes with age, the conditions that get mistaken for aging, and why older adults remain at risk for STIs.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Sex After 60: What Stays, What Changes, What Helps",
+  "keyword": "sex after 60"
  },
  {
   "title": "Porn Literacy: Reading Fantasy as Fantasy",
@@ -367,7 +439,9 @@
   "number": "10,000",
   "dek": "The problem is not that people watch. It is that nobody teaches them what they are watching, so the editing gets mistaken for a standard.",
   "summary": "What pornography does and does not teach, how it shapes expectations, and the questions that turn it into something you can think about rather than imitate.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Porn Literacy: What to Keep and What to Unlearn",
+  "keyword": "porn literacy"
  },
  {
   "title": "Sex Education at Home: A Parent's Script",
@@ -377,7 +451,9 @@
   "number": "10,000",
   "dek": "Children who get accurate information early delay sexual activity and report fewer risky encounters. The discomfort belongs to the adult, not the child.",
   "summary": "Age-appropriate ways to talk about bodies, consent, and sex at each stage, plus the sentences that make it easier to keep the conversation open.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Sex Education at Home: A Parent's Script",
+  "keyword": ""
  },
  {
   "title": "Nine Myths That Refuse to Die",
@@ -387,7 +463,9 @@
   "number": "10,000",
   "dek": "Each of these has been tested and answered. Each is still circulating in schools, group chats, and clinic waiting rooms.",
   "summary": "Nine persistent sexual health myths, the evidence against each, and where they probably came from.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Nine Myths That Refuse to Die",
+  "keyword": ""
  },
  {
   "title": "Getting Care: Clinics, Costs, and What to Say",
@@ -397,7 +475,9 @@
   "number": "10,000",
   "dek": "Most people delay sexual health care for two reasons: they do not know where to go, and they do not know what to say. Both are solvable in ten minutes.",
   "summary": "Where to get sexual health care, how to ask for specific tests, what things cost, and scripts for the front desk.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Getting Care: Clinics, Costs, and What to Say",
+  "keyword": ""
  },
  {
   "title": "When Desire Disappears: Mental Health, Medication, and Libido",
@@ -407,7 +487,9 @@
   "number": "10,000",
   "dek": "Low desire is a symptom far more often than it is an identity. The differential diagnosis is short, and most of it is treatable.",
   "summary": "The medical and psychological causes of low desire, how common medications affect it, and what to ask a prescriber instead of simply accepting the side effect.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "When Desire Disappears: Mental Health, Medication, and Libido",
+  "keyword": ""
  },
  {
   "title": "Digital Privacy for Sexual Health",
@@ -417,7 +499,9 @@
   "number": "10,000",
   "dek": "Search history, period apps, location data, and dating profiles are all discoverable. The defaults are not on your side.",
   "summary": "Practical privacy hygiene for sexual health: what apps collect, how to reduce exposure, and what to do if something leaks.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Digital Privacy for Sexual Health",
+  "keyword": ""
  },
  {
   "title": "Consent, Law, and Culture",
@@ -427,7 +511,9 @@
   "number": "10,000",
   "dek": "Legal definitions lag ethical ones, and they vary enormously. Knowing the difference protects you and the people around you.",
   "summary": "How consent is defined in law across jurisdictions, where affirmative-consent standards apply, and why ethical practice exceeds legal minimums.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Consent, Law, and Culture",
+  "keyword": ""
  },
  {
   "title": "Public Health: Testing, Vaccines, and Why Herd Effects Matter",
@@ -437,6 +523,8 @@
   "number": "10,000",
   "dek": "Sexual health outcomes are driven more by access and stigma than by individual discipline. That is good news, because access and stigma are changeable.",
   "summary": "How public health reduces sexual harm at population scale, what individuals get from community-level measures, and where to plug in locally.",
-  "date": "2027-01-01"
+  "date": "2027-01-01",
+  "seo_title": "Public Health: Testing, Vaccines, and Why Herd Effects Matter",
+  "keyword": ""
  }
 ]

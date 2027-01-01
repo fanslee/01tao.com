@@ -35,14 +35,19 @@ substantial: the next build overwrites it.
   an `ARTICLES` list, and must end with `CHANNEL["articles"] = ARTICLES`.
 - `pages.py` — the standalone pages, including the age policy.
 - `extra_movement.py`, `extra_health.py`, `extra_men.py`, `extra_positions.py` — late additions.
+  Each holds a single `ARTICLE`; `build_site.py` inserts them into the right book at a fixed
+  position, so the book order, the index and the sitemap stay consistent. Add a guide this way
+  rather than renumbering an existing module.
 - `viz.py` — four hand-built inline SVG figures (`sequence_minutes`, `contact_scale`,
   `leverage_scale`, `day_clock`). No chart library: each function returns an `<svg>` string, so the
   labels stay selectable text and the figures scale with the column. Articles use them as
   `{"svg": viz.fn(), "caption": "..."}` blocks, which `render_blocks` turns into
   `<figure class="figure">`; the CSS breaks figures out of the reading column exactly like tables.
-  Each holds a single `ARTICLE`; `build_site.py` inserts them into the right book at a fixed
-  position, so the book order, the index and the sitemap stay consistent. Add a guide this way
-  rather than renumbering an existing module.
+- `pillar.py` — the core guide, `/how-to-orgasm/`. A single `PILLAR` dict with `sections`,
+  `steps` (used for HowTo schema), `faq`, and `sources`.
+- `seo.py` — per-guide search metadata: primary phrase (`kw`), keyword-first `title`, a
+  140 to 158 character `desc`, and the `answer` paragraph that opens the page. Anything not
+  listed falls back to the guide's own title, summary and first key point.
 
 An article is a dict with `slug`, `title`, `dek`, `summary`, `minutes`, `updated`,
 `key_points`, `lead`, `blocks`, `clinical`, `faq`. Blocks can be `{"h2": ...}`,
@@ -54,7 +59,34 @@ After any content change:
 ```powershell
 python tools/build_site.py     # writes every HTML page, the sitemap and the data file
 python tools/check_site.py     # internal links, orphan assets, stray CJK characters
+python tools/check_seo.py      # titles, descriptions, h1 count, JSON-LD, keyword placement
 ```
+
+## Search and retrieval (SEO and GEO)
+
+The site is built around one query: **how to orgasm**. Everything else is a spoke.
+
+- **The pillar**: `/how-to-orgasm/` is a long single page with a 60-word answer in the first
+  screenful, an eight-step procedure, five data tables, ten FAQ pairs and seven named sources.
+  It links to fourteen guides; each of those fourteen links back to it (the "Core" row in the
+  Keep reading panel). That two-way link is what makes the cluster legible.
+- **Answer first, everywhere**: every reading page opens with a `Short answer` block. It is
+  written to survive being quoted alone, because that is what an answer engine extracts.
+- **Titles vs headings**: the `<h1>` is the keyword-first title from `seo.py`; the literary
+  title stays in the lists, the schema `alternativeHeadline`, and the OG data.
+- **Schema**: one `@graph` per page with `Organization`, `Article` (or `CollectionPage` /
+  `WebPage`), `BreadcrumbList`, plus `FAQPage` where FAQs exist and `HowTo` on the core guide.
+  Publisher is referenced by `@id`, not repeated.
+- **`llms.txt`** at the root is the brief for retrieval systems: what the site is, the core
+  answer, every guide with its URL and one-line summary, and the citation and adult-only rules.
+- **`robots.txt`** names the AI crawlers explicitly (GPTBot, OAI-SearchBot, ClaudeBot,
+  PerplexityBot, Google-Extended, CCBot and others) instead of leaving them to the wildcard.
+  The intent is quotation with attribution, which is the point of the GEO work.
+- **Sitemap** carries priorities: home 1.0, core guide 0.9, books 0.7, guides 0.6, legal 0.3.
+
+`check_seo.py` fails the build on duplicate titles or descriptions, a missing JSON-LD block,
+more or fewer than one `<h1>`, or a target phrase that never reaches the body. Warnings (a long
+title that lost its brand suffix, a short description) do not fail it.
 
 Two image helpers are kept for the same reason:
 

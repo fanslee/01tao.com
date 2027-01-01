@@ -275,6 +275,155 @@ a:hover { color: var(--rose); }
   border-top: 1px solid rgba(125, 47, 66, .22);
 }
 
+/* breadcrumbs, the short answer, the core band, and the sources list */
+
+.crumbs {
+  max-width: var(--read);
+  margin: 1.6rem auto .7rem;
+  padding: 0 var(--gutter);
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--rose-deep); }
+.crumb-sep { display: inline-block; margin: 0 .5rem; color: var(--muted); opacity: .45; }
+
+.answer {
+  margin: 0 0 1.6rem;
+  padding: 1.15rem 1.35rem 1.25rem;
+  border-left: 2px solid var(--rose);
+  background: var(--paper-2);
+}
+.answer .panel-label {
+  margin: 0 0 .5rem;
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+.answer p:last-child {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.block-core { border-bottom: 1px solid var(--rule); }
+.core { max-width: 46rem; }
+.core h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  margin: 0;
+}
+.core-list {
+  margin: 1.4rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.core-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: .6rem;
+}
+.core-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 6px;
+  height: 1px;
+  background: var(--rose);
+}
+.core-more { display: flex; align-items: center; gap: .8rem; margin: 0; }
+.core-time {
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.core-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr 4rem;
+  gap: .4rem 1rem;
+  align-items: baseline;
+  max-width: var(--max);
+  margin: 1.6rem auto 2.4rem;
+  padding: 1.3rem var(--gutter);
+  border-top: 1px solid var(--rose);
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  color: inherit;
+}
+.core-row:hover { background: var(--rose-soft); }
+.core-row-label {
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+.core-row strong { font-family: var(--serif); font-size: 1.12rem; font-weight: 500; }
+.core-row-dek {
+  grid-column: 2;
+  font-family: var(--sans);
+  font-size: .84rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.core-row-time {
+  font-family: var(--sans);
+  font-size: .72rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.sources { margin: 2.8rem 0 0; border-top: 1px solid var(--rule); padding-top: 1.4rem; }
+.sources h2 { font-size: 1.15rem; font-weight: 500; margin: 0 0 .5rem; }
+.source-note {
+  font-family: var(--sans);
+  font-size: .8rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+.src-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-family: var(--sans);
+  font-size: .8rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.src-list li { margin-bottom: .55rem; }
+
+.cite {
+  margin: 1.2rem 0 0;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--sans);
+  font-size: .78rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.related li.rel-pillar a { color: var(--rose-deep); }
+
+@media (max-width: 700px) {
+  .core-row { grid-template-columns: 1fr; }
+  .core-row-dek, .core-row-time { grid-column: 1; text-align: left; }
+}
+
 /* the five books */
 
 .block {
