@@ -11,6 +11,9 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 HREF = re.compile(r'(?:href|src|content)="(/[^"#?]*)"')
 CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
+# The language toggle is the one place English pages legitimately carry Chinese: it has to be
+# labelled 廣東話 for the reader who wants it. Everything else on an English page stays English.
+LANG_SWITCH = re.compile(r'<p class="lang-switch".*?</p>', re.S)
 
 
 def target_for(url):
@@ -36,7 +39,7 @@ for path in html_files:
     for url in set(HREF.findall(text)):
         if not os.path.exists(target_for(url)):
             problems.append("%s -> %s" % (os.path.relpath(path, ROOT), url))
-    if CJK.search(text):
+    if CJK.search(LANG_SWITCH.sub("", text)) and not os.path.relpath(path, ROOT).startswith("zh" + os.sep):
         problems.append("%s contains CJK characters" % os.path.relpath(path, ROOT))
 
 # every file in assets/img should be referenced somewhere
@@ -56,4 +59,4 @@ if problems:
     for p in problems:
         print(" -", p)
     sys.exit(1)
-print("all internal links resolve; no CJK in output")
+print("all internal links resolve; no CJK outside zh/")

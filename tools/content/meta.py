@@ -18,6 +18,15 @@ SITE = {
     },
 }
 
+# The two editions of the site. English is the default and lives at the root; the Cantonese
+# edition lives under /zh/ and is written in Traditional characters, because the readers it
+# is for are Chinese Americans who read Traditional rather than Simplified.
+LANGUAGES = [
+    {"code": "en", "html": "en-US", "hreflang": "en", "label": "English", "short": "EN"},
+    {"code": "zh", "html": "zh-Hant-HK", "hreflang": "zh-Hant", "label": "廣東話",
+     "short": "廣東話"},
+]
+
 # The three claims in the homepage statement band, in order.
 STATEMENT = [
     ("The gap is a script",

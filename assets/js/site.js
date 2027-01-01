@@ -81,6 +81,19 @@
   apply();
 })();
 
+/* Language choice. Clicking EN or 廣東話 records the preference so the automatic
+   routing in the head stops overriding it on the next page they open. The link
+   itself still navigates normally, so this works with ctrl-click and no JS. */
+(function () {
+  'use strict';
+
+  document.querySelectorAll('[data-set-lang]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      try { window.localStorage.setItem('01tao.lang', link.getAttribute('data-set-lang')); } catch (e) {}
+    });
+  });
+})();
+
 /* Native sharing where available, otherwise copy the link.
    Attached to any element with data-share. */
 (function () {

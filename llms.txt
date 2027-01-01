@@ -76,3 +76,12 @@
 - [Adults only policy](https://01tao.com/adults-only/)
 - [Medical disclaimer](https://01tao.com/medical-disclaimer/)
 - [Sitemap](https://01tao.com/sitemap.xml)
+
+## Cantonese edition (Traditional Chinese, written Cantonese)
+For Chinese readers, mostly in the United States: the same library, translated rather than machine-translated. English is the default at the root; the Cantonese pages live under /zh/ and switch automatically for browsers set to zh-Hant, zh-HK, zh-TW or yue.
+- [首頁 / home](https://01tao.com/zh/)
+- [點樣達到高潮 / how to orgasm](https://01tao.com/zh/how-to-orgasm/)
+- [體位 / positions](https://01tao.com/zh/read/positions/)
+- [郁動 / movement](https://01tao.com/zh/read/movement/)
+- [飲食睡眠 / food and sleep](https://01tao.com/zh/read/foundation/)
+- [指南索引 / index](https://01tao.com/zh/topics/)
