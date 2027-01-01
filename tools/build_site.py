@@ -390,8 +390,6 @@ def channel_page(ch):
     body.append('</header>')
     body.append('<div class="channel-intro">%s</div>'
                 % "".join("<p>%s</p>" % esc(p) for p in ch["intro"]))
-    if ADS:
-        body.append(ADS_SLOT)
     body.append('<p class="index-label">%d guides in this book</p>' % len(ch["articles"]))
     body.append('<ol class="article-index">')
     for i, a in enumerate(ch["articles"], 1):
@@ -400,6 +398,7 @@ def channel_page(ch):
             '<em>%s</em></span><span class="time">%d min</span></a></li>'
             % (article_url(a), i, esc(a["title"]), esc(a["dek"]), a["minutes"]))
     body.append('</ol>')
+    body.append(ad_unit("display"))
 
     others = [c for c in CHANNELS if c["key"] != ch["key"]]
     body.append('<nav class="cross">%s</nav>'
@@ -454,6 +453,7 @@ def home_page():
             '</a>' % (ch["key"], esc(ch["num"]), esc(ch["name"]), esc(ch["dek"]),
                       len(ch["articles"]), esc(first["title"])))
     body.append('</section>')
+    body.append('<div class="block-ad">%s</div>' % ad_unit("display"))
 
     body.append('<section class="block block-ethic"><div class="block-head"><p class="kicker">The five rules</p>'
                 '<h2>What the sequence asks of you</h2></div><ol class="ethic">')

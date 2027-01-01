@@ -834,13 +834,27 @@ thead th {
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
-.ad-slot span {
+.ad-slot span,
+.ad-label {
   font-family: var(--sans);
   font-size: .62rem;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: #b5a9a3;
 }
+
+/* A real unit: label above, container below. No frame, so the ad owns its own edges. */
+.ad-unit {
+  margin: 2.4rem 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.ad-label { margin: 0 0 .9rem; }
+.ad-unit ins { display: block; margin: 0 auto; }
+
+.block-ad { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.block-ad .ad-unit { margin: 1.2rem 0 0; }
 
 /* -------------------------------------------------------------- footer */
 
@@ -921,7 +935,7 @@ thead th {
 }
 
 @media print {
-  .site-head, .site-foot, .post-nav, .ad-slot, .cross, .sequence { display: none; }
+  .site-head, .site-foot, .post-nav, .ad-slot, .ad-unit, .block-ad, .cross, .sequence { display: none; }
   body { background: #fff; font-size: 11pt; }
   a { color: #000; }
 }
