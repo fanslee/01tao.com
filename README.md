@@ -58,43 +58,9 @@ After any content change:
 
 ```powershell
 python tools/build_site.py     # writes every HTML page, the sitemap and the data file
-python tools/check_site.py     # internal links, orphan assets, CJK outside zh/
+python tools/check_site.py     # internal links, orphan assets, stray CJK characters
 python tools/check_seo.py      # titles, descriptions, h1 count, JSON-LD, keyword placement
 ```
-
-## Two languages
-
-English is the default and lives at the root. The Cantonese edition (繁體字, 廣東話書面語,
-written for Chinese readers in the United States) lives under `/zh/`:
-
-```
-zh/                     home
-zh/how-to-orgasm/       the core guide, translated in full
-zh/read/positions/ read/movement/ read/foundation/
-                        the three practical guides, translated in full
-zh/topics/              index: the translated pages, then the English library
-zh/adults-only/         the age policy
-```
-
-Rules the build enforces:
-
-- Only pages that have a real translation declare a pair. `ZH_PAGES` in `build_site.py` is the
-  single list; everything else stays English-only, with no `hreflang` and no auto-switch, because
-  claiming a translation that does not exist is worse than not having one.
-- Every translated page carries `<html lang="zh-Hant-HK">`, `hreflang="en"`, `hreflang="zh-Hant"`
-  and `x-default`, plus `xml:lang` alternates in the sitemap. English counterparts carry
-  `<meta name="zh-counterpart">`.
-- Language routing is a six-line inline script in the head of every English page that has a
-  counterpart: if the browser reports `zh-Hant`, `zh-HK`, `zh-TW`, `zh-MO` or `yue`, it replaces
-  the location before first paint. Picking a language with the EN / 廣東話 toggle writes
-  `01tao.lang`, and that flag switches the routing off for good.
-- `check_site.py` forbids CJK characters outside `zh/` except inside the language toggle, which
-  has to be labelled 廣東話 to be usable. `check_seo.py` lowers the title and description length
-  floors for `/zh/`, since Chinese carries the same meaning in fewer characters.
-
-Translation content lives in `tools/content/zh_site.py` (`HOME`, `PILLAR`, `GUIDES`, `TOPICS`,
-`ADULTS`). It mirrors the English structures key for key — same sections, same tables, same
-doses, same source list in the original English — so a change to a guide means changing both.
 
 ## Search and retrieval (SEO and GEO)
 

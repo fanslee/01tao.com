@@ -33,7 +33,6 @@ import extra_movement    # noqa: E402
 import extra_health      # noqa: E402
 import extra_men         # noqa: E402
 import extra_positions   # noqa: E402
-import zh_site          # noqa: E402
 
 # Extra guides are merged into the book they belong to, at a fixed reading position,
 # so the channel lists, the index pages and the sitemap all stay in one order.
@@ -48,21 +47,6 @@ CHANNELS = [m.CHANNEL for m in (c0_ground, c1_self, c2_pair, c3_third, c4_world)
 ADS = SITE.get("ads", True)
 
 BY_KEY = {c["key"]: c for c in CHANNELS}
-
-# Which English pages have a Cantonese edition, and where it lives. Only these declare an
-# hreflang pair and only these auto-switch; everything else stays English-only and honest.
-ZH_PAGES = {
-    "/": "/zh/",
-    "/how-to-orgasm/": "/zh/how-to-orgasm/",
-    "/read/positions/": "/zh/read/positions/",
-    "/read/movement/": "/zh/read/movement/",
-    "/read/foundation/": "/zh/read/foundation/",
-    "/topics/": "/zh/topics/",
-    "/adults-only/": "/zh/adults-only/",
-}
-
-# Book each translated guide belongs to, so its Cantonese page keeps the same breadcrumb.
-ZH_CHANNEL = {"positions": "pair", "movement": "self", "foundation": "self"}
 ALL_ARTICLES = []
 for ch in CHANNELS:
     for a in ch["articles"]:
@@ -98,54 +82,7 @@ PRACTICE = [
     ]),
 ]
 
-# Chrome strings for the Cantonese edition. English stays inline as the default, so a missing
-# key can never blank out a page: it falls back to the English sentence, which is honest but
-# would show up immediately in review.
-ZH = {
-    "skip": "跳到正文",
-    "strip_strong": "成人專用 &middot; 18+",
-    "strip_text": "本站討論性同性健康，未成年人不得使用。",
-    "strip_link": "年齡政策",
-    "gate_kicker": "成人專用 &middot; 18+",
-    "gate_title": "呢個圖書館講性，係寫俾成年人睇嘅。",
-    "gate_body": "01tao 講解剖、避孕、性病檢測、同意、痛楚同快感，唔兜圈。只適合 18 歲或以上，"
-                 "或者你所在地區法定成年年齡（以較高者為準）嘅讀者。",
-    "gate_strong": "如果你未夠 18 歲，請即刻離開。",
-    "gate_enter": "我夠 18 歲 &mdash; 入去",
-    "gate_leave": "離開",
-    "gate_fine_pre": "你嘅選擇只存喺呢個瀏覽器，冇帳戶、冇伺服器紀錄。",
-    "gate_fine_link": "睇年齡政策",
-    "gate_noscript": "呢道閘需要 JavaScript。如果關咗，請直接閂咗個分頁。",
-    "lang_label": "語言",
-    "no_zh": "（未有廣東話譯本）",
-}
-
-BOOK_ZH = {
-    "ground": ("零", "地基"),
-    "self": ("一", "自己"),
-    "pair": ("二", "兩個人"),
-    "third": ("三", "第三者"),
-    "world": ("萬物", "萬物"),
-}
-
-MIN = {"en": "min read", "zh": "分鐘"}
-REVIEWED = {"en": "Reviewed", "zh": "覆核日期"}
-KEY_POINTS = {"en": "Key points", "zh": "重點"}
-CLINICIAN = {"en": "See a clinician if", "zh": "有呢啲情況要睇醫生"}
-CLINIC_NOTE = {
-    "en": "This is a general guide, not a diagnosis. Local clinics, school health services, "
-          "and teleheath options vary by country.",
-    "zh": "呢篇係一般指引，唔係診斷。各地嘅診所、學校醫療服務同遙距診症安排都唔同。",
-}
-FAQ_TITLE = {"en": "Questions people actually ask", "zh": "真係有人問嘅問題"}
-KEEP = {"en": "Keep reading", "zh": "繼續睇"}
-PREV = {"en": "Previous", "zh": "上一篇"}
-NEXT = {"en": "Next", "zh": "下一篇"}
-AD_LABEL = {"en": "Advertisement", "zh": "廣告"}
-SHORT_ANSWER = {"en": "Short answer", "zh": "短答"}
-
-
-def ad_unit(kind="display", label=None, lang="en"):
+def ad_unit(kind="display", label="Advertisement"):
     """One ad position.
 
     With a slot id configured this is a real AdSense unit; without one it degrades to a
@@ -154,7 +91,6 @@ def ad_unit(kind="display", label=None, lang="en"):
     """
     if not ADS:
         return ""
-    label = label or AD_LABEL.get(lang, "Advertisement")
     slot = (SITE.get("ad_slots") or {}).get(kind, "")
     if slot:
         # Both units are responsive "auto" units, so every position uses the same
@@ -274,8 +210,7 @@ def howto_ld(p):
 
 # --------------------------------------------------------------------------- chrome
 def head(title, description, path, schema="", body_class="", with_ads=True,
-         keywords="", og_type="website", robots=None, published=None,
-         lang="en", zh_path=None):
+         keywords="", og_type="website", robots=None, published=None):
     canonical = BASE + path
     if robots is None:
         # max-snippet and max-image-preview are asked for on purpose: the site wants full
@@ -287,7 +222,7 @@ def head(title, description, path, schema="", body_class="", with_ads=True,
                      '?client=%s" crossorigin="anonymous"></script>\n' % SITE["adsense"])
     meta = [
         '<!doctype html>',
-        '<html lang="%s">' % ("zh-Hant-HK" if lang == "zh" else "en"),
+        '<html lang="en">',
         '<head>',
         ad_loader.rstrip("\n"),
         '<meta charset="utf-8">',
@@ -297,18 +232,10 @@ def head(title, description, path, schema="", body_class="", with_ads=True,
     ]
     if keywords:
         meta.append('<meta name="keywords" content="%s">' % esc(keywords))
-    meta.append('<link rel="canonical" href="%s">' % canonical)
-    # hreflang pairs are claimed only when the translation exists. A page with no Cantonese
-    # edition therefore carries no zh-Hant alternate and no auto-switch meta.
-    if zh_path:
-        en_page = BASE + (path if lang == "en" else (path[3:] or "/"))
-        meta += [
-            '<link rel="alternate" hreflang="en" href="%s">' % en_page,
-            '<link rel="alternate" hreflang="zh-Hant" href="%s%s">' % (BASE, zh_path),
-            '<link rel="alternate" hreflang="x-default" href="%s">' % en_page,
-            '<meta name="zh-counterpart" content="%s">' % zh_path,
-        ]
     meta += [
+        '<link rel="canonical" href="%s">' % canonical,
+        '<link rel="alternate" hreflang="en-us" href="%s">' % canonical,
+        '<link rel="alternate" hreflang="x-default" href="%s">' % canonical,
         '<meta name="robots" content="%s">' % robots,
         '<meta name="theme-color" content="#fdf9f5">',
         '<meta name="rating" content="adult">',
@@ -340,16 +267,6 @@ def head(title, description, path, schema="", body_class="", with_ads=True,
         '{document.documentElement.className+=" age-ok"}else{'
         'document.documentElement.className+=" age-locked"}}catch(e){'
         'document.documentElement.className+=" age-locked"}</script>',
-    ]
-    # Language routing: a Traditional-Chinese browser lands on the Cantonese edition before the
-    # first paint. Skipped once the visitor has picked a language with the switcher.
-    if lang == "en" and zh_path:
-        meta.append(
-            '<script>try{if(!window.localStorage.getItem("01tao.lang")){'
-            'var m=document.querySelector(\'meta[name="zh-counterpart"]\');'
-            'var l=(navigator.languages||[navigator.language||""]).join(",");'
-            'if(m&&/zh[-_]?(hant|hk|tw|mo)|yue/i.test(l)){location.replace(m.content)}}}catch(e){}</script>')
-    meta += [
         '<link rel="stylesheet" href="/assets/css/site.css">',
         schema,
         '</head>',
@@ -358,83 +275,30 @@ def head(title, description, path, schema="", body_class="", with_ads=True,
     return "\n".join(m for m in meta if m) + "\n"
 
 
-def header(active="", lang="en", zh_path=None, en_path=None):
+def header(active=""):
     items = []
     for ch in CHANNELS:
         cls = ' class="is-active"' if ch["key"] == active else ""
-        if lang == "zh":
-            # the five books themselves are English-only, so the Cantonese header points at
-            # them and says so, rather than inventing five pages that do not exist
-            num, name = BOOK_ZH.get(ch["key"], (ch["num"], ch["name"]))
-            items.append('<a href="/%s/"%s title="English edition"><span class="n">%s</span>%s</a>'
-                         % (ch["key"], cls, esc(num), esc(name)))
-        else:
-            items.append('<a href="/%s/"%s><span class="n">%s</span>%s</a>'
-                         % (ch["key"], cls, esc(ch["num"]), esc(ch["name"])))
-    zh_href = zh_path or "/zh/"
-    en_href = en_path or "/"
-    switch = (
-        '<p class="lang-switch" aria-label="%s">'
-        '<a href="%s" hreflang="en" data-set-lang="en"%s>EN</a>'
-        '<a href="%s" hreflang="zh-Hant" data-set-lang="zh"%s>廣東話</a></p>'
-        % (esc(ZH["lang_label"] if lang == "zh" else "Language"),
-           en_href, "" if lang == "zh" else ' class="is-current"',
-           zh_href, ' class="is-current"' if lang == "zh" else ""))
-    home = "/zh/" if lang == "zh" else "/"
+        items.append('<a href="/%s/"%s><span class="n">%s</span>%s</a>'
+                     % (ch["key"], cls, esc(ch["num"]), esc(ch["name"])))
     return (
-        '<a class="skip" href="#main">%s</a>\n'
+        '<a class="skip" href="#main">Skip to content</a>\n'
         '<header class="site-head">\n'
         '  <div class="bar">\n'
-        '    <a class="brand" href="%s"><svg viewBox="0 0 32 32" aria-hidden="true" class="seal">'
+        '    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" class="seal">'
         '<rect x="1" y="1" width="30" height="30" rx="2" fill="#a8342a"/>'
         '<text x="16" y="22" text-anchor="middle" font-size="15" fill="#f7f3ea" '
         'font-family="Georgia,serif" font-weight="700">01</text></svg>'
         '<span class="word">01tao</span></a>\n'
         '    <nav class="channels">%s</nav>\n'
-        '    %s\n'
         '  </div>\n'
-        '</header>\n' % (esc(ZH["skip"] if lang == "zh" else "Skip to content"), home,
-                        "".join(items), switch)
+        '</header>\n' % "".join(items)
     )
 
 
-def footer(lang="en"):
-    # The five books exist in English only, so the footer lists them at their real URLs in both
-    # languages rather than pointing at Cantonese pages that do not exist.
-    pre = ""
-    links = "".join('<a href="%s/%s/">%s %s</a>' % (pre, c["key"], esc(c["num"]), esc(c["name"]))
+def footer():
+    links = "".join('<a href="/%s/">%s %s</a>' % (c["key"], esc(c["num"]), esc(c["name"]))
                     for c in CHANNELS)
-    if lang == "zh":
-        return (
-            '<footer class="site-foot">\n'
-            '  <div class="bar">\n'
-            '    <div class="col">\n'
-            '      <p class="verse">零就係路。<br>一就係成個自己。<br>'
-            '二就係相遇。<br>三就係二所生。<br>萬物就係世界。</p>\n'
-            '    </div>\n'
-            '    <div class="col">\n'
-            '      <p class="foot-label">書庫</p>\n'
-            '      <p class="foot-links"><a href="/zh/how-to-orgasm/">點樣達到高潮</a>%s</p>\n'
-            '    </div>\n'
-            '    <div class="col">\n'
-            '      <p class="foot-label">關於</p>\n'
-            '      <p class="foot-links"><a href="/philosophy/">理念（英文）</a>'
-            '<a href="/about/">關於（英文）</a><a href="/editorial/">寫作方式（英文）</a>'
-            '<a href="/contact/">聯絡（英文）</a></p>\n'
-            '    </div>\n'
-            '    <div class="col">\n'
-            '      <p class="foot-label">細則</p>\n'
-            '      <p class="foot-links"><a href="/zh/adults-only/">成人專用</a>'
-            '<a href="/privacy/">私隱（英文）</a><a href="/terms/">條款（英文）</a>'
-            '<a href="/medical-disclaimer/">醫療聲明（英文）</a></p>\n'
-            '      <p class="foot-note">只限成人：18 歲以上，或你所在地區嘅法定成年年齡。'
-            '唔可以代替註冊醫生嘅診治。</p>\n'
-            '    </div>\n'
-            '  </div>\n'
-            '  <div class="bar bar-bottom"><p>&copy; 2027 01tao 獨立編寫。</p>'
-            '<p>01tao.com</p></div>\n'
-            '</footer>\n' % links
-        )
     return (
         '<footer class="site-foot">\n'
         '  <div class="bar">\n'
@@ -465,41 +329,15 @@ def footer(lang="en"):
     )
 
 
-def age_notice(lang="en"):
+def age_notice():
     """Slim bar on every page: the site announces what it is before anything else."""
-    if lang == "zh":
-        return ('<div class="age-strip"><strong>成人專用 &middot; 18+</strong>'
-                '<span>本站討論性同性健康，未成年人不得使用。</span>'
-                '<a href="/zh/adults-only/">年齡政策</a></div>\n')
     return ('<div class="age-strip"><strong>Adults only &middot; 18+</strong>'
             '<span>This site discusses sex and sexual health. Minors must not use it.</span>'
             '<a href="/adults-only/">Age policy</a></div>\n')
 
 
-def age_gate(lang="en"):
+def age_gate():
     """Full page gate shown until the visitor confirms they are an adult."""
-    if lang == "zh":
-        return (
-            '<div class="agegate" id="agegate" role="dialog" aria-modal="true" '
-            'aria-labelledby="agegate-title">\n'
-            '  <div class="agegate-inner">\n'
-            '    <img class="agegate-mark" src="/assets/img/mark-1.svg" alt="" width="36" height="36">\n'
-            '    <p class="kicker">成人專用 &middot; 18+</p>\n'
-            '    <p class="agegate-title" id="agegate-title">呢個書庫講性，係寫俾成年人睇嘅。</p>\n'
-            '    <p class="agegate-body">01tao 講解剖、避孕、性病檢測、同意、痛楚同快感，唔兜圈。'
-            '只適合 18 歲或以上，或者你所在地區法定成年年齡（以較高者為準）嘅讀者。</p>\n'
-            '    <p class="agegate-body agegate-strong">如果你未夠 18 歲，請即刻離開。</p>\n'
-            '    <div class="agegate-actions">\n'
-            '      <button class="btn" id="agegate-enter" type="button">我夠 18 歲 &mdash; 入去</button>\n'
-            '      <a class="btn-quiet" href="https://www.google.com/" rel="nofollow noopener">離開</a>\n'
-            '    </div>\n'
-            '    <p class="agegate-fine">你嘅選擇只存喺呢個瀏覽器，冇帳戶、冇伺服器紀錄。'
-            '<a href="/zh/adults-only/">睇年齡政策</a>。</p>\n'
-            '    <noscript><p class="agegate-fine">呢道閘需要 JavaScript。'
-            '如果關咗，請直接閂咗個分頁。</p></noscript>\n'
-            '  </div>\n'
-            '</div>\n'
-        )
     return (
         '<div class="agegate" id="agegate" role="dialog" aria-modal="true" '
         'aria-labelledby="agegate-title">\n'
@@ -527,38 +365,28 @@ def age_gate(lang="en"):
 
 
 def shell(title, description, path, body, active="", schema="", body_class="",
-          before_footer="", head_kw=None, lang="en", zh_path=None):
+          before_footer="", head_kw=None):
     # the AdSense loader only goes on pages that actually carry a unit, so index,
     # legal and error pages never load it and never pick up stray auto ads
     with_ads = ('class="ad-slot"' in body) or ('class="adsbygoogle"' in body)
-    kw = dict(head_kw or {})
-    kw["lang"] = lang
-    if zh_path:
-        kw["zh_path"] = zh_path
-    # On a Cantonese page the EN toggle points at the English counterpart of this same page,
-    # not at the site root, so a reader never loses the guide they were reading.
-    en_equiv = path if lang == "en" else ((zh_path[3:] or "/") if zh_path else None)
-    return (head(title, description, path, schema, body_class, with_ads, **kw)
-            + age_notice(lang)
-            + age_gate(lang)
-            + header(active, lang=lang, zh_path=zh_path, en_path=en_equiv)
+    return (head(title, description, path, schema, body_class, with_ads, **(head_kw or {}))
+            + age_notice()
+            + age_gate()
+            + header(active)
             + '<main id="main">\n' + body + '</main>\n'
-            + before_footer + footer(lang)
+            + before_footer + footer()
             + '<script src="/assets/js/site.js" defer></script>\n</body>\n</html>\n')
 
 
 # --------------------------------------------------------------------------- blocks
-def seq_marks(lang="en"):
-    # The marks are the five books. Both languages link the English book pages, because those
-    # are the only pages the books currently have; the label language follows the page.
+def seq_marks():
     rows = []
     for ch in CHANNELS:
-        num, name = BOOK_ZH[ch["key"]] if lang == "zh" else (ch["num"], ch["name"])
         rows.append(
             '<a class="mark" href="/%s/">'
             '<img src="/assets/img/mark-%s.svg" alt="" width="64" height="64" loading="lazy">'
             '<span class="mark-n">%s</span><span class="mark-l">%s</span></a>'
-            % (ch["key"], ch["idx"], esc(num), esc(name)))
+            % (ch["key"], ch["idx"], esc(ch["num"]), esc(ch["name"])))
     return '<div class="sequence">%s</div>' % "".join(rows)
 
 
@@ -570,13 +398,14 @@ def key_points(items, label="Key points"):
             % (esc(label), lis))
 
 
-def clinical(items, lang="en"):
+def clinical(items):
     if not items:
         return ""
     lis = "".join("<li>%s</li>" % esc(i) for i in items)
-    return ('<aside class="panel panel-care"><p class="panel-label">%s</p>'
-            '<ul>%s</ul><p class="panel-note">%s</p></aside>'
-            % (esc(CLINICIAN[lang]), lis, esc(CLINIC_NOTE[lang])))
+    return ('<aside class="panel panel-care"><p class="panel-label">See a clinician if</p>'
+            '<ul>%s</ul><p class="panel-note">This is a general guide, not a diagnosis. '
+            'Local clinics, school health services, and teleheath options vary by country.</p></aside>'
+            % lis)
 
 
 def render_blocks(blocks):
@@ -618,14 +447,13 @@ def render_section(s):
     return "\n".join(parts)
 
 
-def faq_block(faq, title=None):
+def faq_block(faq):
     if not faq:
         return ""
     items = []
     for q in faq:
         items.append('<div class="faq-item"><h3>%s</h3><p>%s</p></div>' % (esc(q["q"]), esc(q["a"])))
-    return ('<section class="faq"><h2>%s</h2>%s</section>'
-            % (esc(title or "Questions people actually ask"), "".join(items)))
+    return '<section class="faq"><h2>Questions people actually ask</h2>%s</section>' % "".join(items)
 
 
 def text_words(obj):
@@ -756,8 +584,7 @@ def article_page(a):
 
     return shell(title_tag(m["title"]), m["desc"], url,
                  "\n".join(body), active=ch["key"], schema=schema, body_class="is-article",
-                 head_kw={"keywords": m["kw"], "og_type": "article", "published": a["date"]},
-                 zh_path=ZH_PAGES.get(url))
+                 head_kw={"keywords": m["kw"], "og_type": "article", "published": a["date"]})
 
 
 def pillar_page():
@@ -829,8 +656,7 @@ def pillar_page():
 
     return shell(title_tag(p["seo_title"]), p["seo_desc"], p["path"], "\n".join(body),
                  active="", schema=schema, body_class="is-article is-pillar",
-                 head_kw={"keywords": p["kw"], "og_type": "article", "published": p["date"]},
-                 zh_path="/zh/how-to-orgasm/")
+                 head_kw={"keywords": p["kw"], "og_type": "article", "published": p["date"]})
 
 
 def channel_page(ch):
@@ -991,8 +817,7 @@ def home_page():
         "STI testing and pleasure. 44 guides, free, no account, adults only.",
         "/", "\n".join(body), body_class="is-home", schema=home_schema,
         head_kw={"keywords": "sex education, sexual health, how to orgasm, orgasm gap, "
-                             "clitoris anatomy, consent, contraception"},
-        zh_path="/zh/")
+                             "clitoris anatomy, consent, contraception"})
 
 
 def topics_page():
@@ -1033,8 +858,7 @@ def topics_page():
                  "Every 01tao guide in one index: ground, self, pair, third and world, from "
                  "anatomy and consent to orgasm, contraception and care. Filter by keyword.",
                  "/topics/", "\n".join(body), schema=schema,
-                 head_kw={"keywords": "sex education guides, sexual health library"},
-                 zh_path="/zh/topics/")
+                 head_kw={"keywords": "sex education guides, sexual health library"})
 
 
 def simple_page(p):
@@ -1057,7 +881,7 @@ def simple_page(p):
          "isAccessibleForFree": True},
         crumb_ld([("01tao", "/"), (p["title"], p["path"])]))
     return shell(title_tag(p.get("seo_title") or p["title"]), seo.clip(p["summary"], 158), p["path"],
-                 "\n".join(body), schema=schema, zh_path=ZH_PAGES.get(p["path"]))
+                 "\n".join(body), schema=schema)
 
 
 def not_found():
@@ -1074,328 +898,6 @@ def not_found():
                  "No page at this address. Start at the core guide or browse all 44 guides.",
                  "/404.html", body, schema=schema,
                  head_kw={"robots": "noindex,follow"})
-
-
-# --------------------------------------------------------------------------- 廣東話 edition
-def howto_ld_zh(p):
-    steps = [{"@type": "HowToStep", "position": i, "name": name, "text": text}
-             for i, (name, text) in enumerate(p["steps"], 1)]
-    return {"@type": "HowTo", "@id": BASE + p["path"] + "#howto",
-            "name": "點樣達到高潮：八步序列",
-            "description": "拿走阻礙、留十分鐘興奮、揀一個令陰蒂保持接觸嘅角度，"
-                           "然後由被刺激嗰個人定節奏。",
-            "inLanguage": "zh-Hant-HK", "totalTime": "PT20M", "step": steps}
-
-
-def zh_meta_line(minutes, date):
-    """Same line as the English pages, with the date written the way Chinese readers read it."""
-    y, m, d = date.split("-")
-    return "%d 分鐘 &middot; 覆核日期 %s 年 %d 月 %d 日" % (minutes, y, int(m), int(d))
-
-
-def zh_pillar_page():
-    p = zh_site.PILLAR
-    page_url = BASE + p["path"]
-    trail = [("01tao", "/zh/"), (p["title"], p["path"])]
-    art = {
-        "@type": "Article",
-        "@id": page_url + "#article",
-        "headline": p["seo_title"],
-        "alternativeHeadline": p["title"],
-        "description": p["seo_desc"],
-        "datePublished": p["date"],
-        "dateModified": p["date"],
-        "inLanguage": "zh-Hant-HK",
-        "author": {"@type": "Organization", "name": "01tao", "url": BASE + "/editorial/"},
-        "publisher": {"@id": ORG_ID},
-        "mainEntityOfPage": {"@id": page_url},
-        "isPartOf": {"@id": SITE_ID},
-        "image": {"@type": "ImageObject", "url": BASE + "/assets/img/og.png",
-                  "width": 1200, "height": 630},
-        "articleSection": "核心指南",
-        "wordCount": text_words(p["sections"]) + text_words(p["key_points"]),
-        "keywords": p["kw"],
-        "about": [{"@type": "Thing", "name": n} for n in
-                  ("高潮", "陰蒂", "性興奮", "骨盆底", "性教育")],
-        "isAccessibleForFree": True,
-        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 18},
-    }
-    schema = graph(ORG_LD, art, crumb_ld(trail), howto_ld_zh(p), faq_ld(p["faq"], page_url))
-
-    body = ['<article class="post post-pillar">', breadcrumbs(trail)]
-    body.append(
-        '<header class="post-head">\n'
-        '  <p class="kicker">核心指南 &middot; 01tao</p>\n'
-        '  <h1>%s</h1>\n'
-        '  <p class="dek">%s</p>\n'
-        '  <p class="post-meta">%s &middot; <a href="/how-to-orgasm/">English version</a></p>\n'
-        '</header>' % (esc(p["title"]), esc(p["dek"]), zh_meta_line(p["minutes"], p["date"])))
-    body.append('<div class="post-body">')
-    body.append(answer_block(p["answer"], SHORT_ANSWER["zh"]))
-    body.append(key_points(p["key_points"], KEY_POINTS["zh"]))
-    for i, s in enumerate(p["sections"]):
-        body.append(render_section(s))
-        if i == 2:
-            body.append(ad_unit("in_article", lang="zh"))
-    body.append(faq_block(p["faq"], FAQ_TITLE["zh"]))
-
-    src = "".join("<li>%s</li>" % esc(s) for s in p["sources"])
-    body.append('<section class="sources"><h2 id="sources">文獻</h2>'
-                '<p class="source-note">照原名列出，方便你自己核對。冇附屬連結、冇贊助。</p>'
-                '<ol class="src-list">%s</ol>'
-                '<p class="cite">引用方式：01tao，&ldquo;%s&rdquo;，覆核日期 %s，%s%s</p>'
-                '</section>' % (src, esc(p["title"]), pretty_date(p["date"]), BASE, p["path"]))
-    body.append(ad_unit("display", lang="zh"))
-
-    links = []
-    for slug in ("positions", "movement", "foundation"):
-        g = zh_site.GUIDES[slug]
-        links.append('<li><a href="/zh/read/%s/"><span class="rel-ch">實用</span>%s</a></li>'
-                     % (slug, esc(g["title"])))
-    spokes = [BY_SLUG[s] for s in seo.PILLAR_SPOKES[:6] if s in BY_SLUG]
-    for a in spokes:
-        links.append('<li><a href="%s"><span class="rel-ch">英文</span>%s</a></li>'
-                     % (article_url(a), esc(a["title"])))
-    body.append('<aside class="related"><p class="panel-label">%s</p><ul>%s</ul></aside>'
-                % (esc(KEEP["zh"]), "".join(links)))
-    body.append('</div>')
-    body.append('<nav class="post-nav"><a class="next" href="/zh/topics/">'
-                '<span>全部指南</span>書庫入面所有嘢</a></nav>')
-    body.append('</article>')
-
-    return shell(title_tag(p["seo_title"]), p["seo_desc"], p["path"], "\n".join(body),
-                 schema=schema, body_class="is-article is-pillar", lang="zh",
-                 zh_path=p["path"],
-                 head_kw={"keywords": p["kw"], "og_type": "article", "published": p["date"]})
-
-
-def zh_guide_page(slug):
-    a = zh_site.GUIDES[slug]
-    ch_key = ZH_CHANNEL[slug]
-    ch_num, ch_name = BOOK_ZH[ch_key]
-    url = "/zh/read/%s/" % slug
-    page_url = BASE + url
-    art = {
-        "@type": "Article",
-        "@id": page_url + "#article",
-        "headline": a["title"],
-        "description": a["summary"],
-        "datePublished": a["date"],
-        "dateModified": a["date"],
-        "inLanguage": "zh-Hant-HK",
-        "author": {"@type": "Organization", "name": "01tao", "url": BASE + "/editorial/"},
-        "publisher": {"@id": ORG_ID},
-        "mainEntityOfPage": {"@id": page_url},
-        "isPartOf": {"@id": SITE_ID},
-        "image": {"@type": "ImageObject", "url": BASE + "/assets/img/og.png",
-                  "width": 1200, "height": 630},
-        "articleSection": ch_name,
-        "wordCount": text_words(a["sections"]) + text_words(a["key_points"]),
-        "isAccessibleForFree": True,
-        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 18},
-    }
-    trail = [("01tao", "/zh/"), (ch_name, "/zh/"), (a["title"], url)]
-    schema = graph(ORG_LD, art, crumb_ld(trail), faq_ld(a.get("faq"), page_url))
-
-    body = ['<article class="post">', breadcrumbs(trail)]
-    body.append(
-        '<header class="post-head">\n'
-        '  <p class="kicker"><span class="n">%s</span> &middot; %s</p>\n'
-        '  <h1>%s</h1>\n'
-        '  <p class="dek">%s</p>\n'
-        '  <p class="post-meta">%s &middot; <a href="%s">English version</a></p>\n'
-        '</header>' % (esc(ch_num), esc(ch_name), esc(a["title"]), esc(a["dek"]),
-                       zh_meta_line(a["minutes"], a["date"]), article_url(BY_SLUG[slug])))
-    body.append('<div class="post-body">')
-    body.append(answer_block(a.get("answer"), SHORT_ANSWER["zh"]))
-    body.append(key_points(a["key_points"], KEY_POINTS["zh"]))
-    body.append('<p class="lead">%s</p>' % esc(a["lead"]))
-    for i, s in enumerate(a["sections"]):
-        body.append(render_section(s))
-        if i == 1:
-            body.append(ad_unit("in_article", lang="zh"))
-    body.append(clinical(a.get("clinical"), lang="zh"))
-    body.append(faq_block(a.get("faq"), FAQ_TITLE["zh"]))
-    body.append(ad_unit("display", lang="zh"))
-
-    rel = []
-    for s in a.get("related", []):
-        if s in zh_site.GUIDES:
-            rel.append('<li><a href="/zh/read/%s/"><span class="rel-ch">廣東話</span>%s</a></li>'
-                       % (s, esc(zh_site.GUIDES[s]["title"])))
-        elif s in BY_SLUG:
-            rel.append('<li><a href="%s"><span class="rel-ch">英文</span>%s</a></li>'
-                       % (article_url(BY_SLUG[s]), esc(BY_SLUG[s]["title"])))
-    rel.insert(0, '<li class="rel-pillar"><a href="/zh/how-to-orgasm/">'
-                  '<span class="rel-ch">核心</span>點樣達到高潮：實用指南</a></li>')
-    body.append('<aside class="related"><p class="panel-label">%s</p><ul>%s</ul></aside>'
-                % (esc(KEEP["zh"]), "".join(rel)))
-    body.append('</div>')
-    body.append('<nav class="post-nav"><a class="next" href="/zh/topics/">'
-                '<span>全部指南</span>睇埋其他譯本</a></nav>')
-    body.append('</article>')
-
-    return shell(title_tag(a["title"]), seo.clip(a["summary"], 158), url, "\n".join(body),
-                 active=ch_key, schema=schema, body_class="is-article", lang="zh",
-                 zh_path=url,
-                 head_kw={"keywords": a["title"], "og_type": "article", "published": a["date"]})
-
-
-def zh_home_page():
-    h = zh_site.HOME
-    body = ['<section class="hero">']
-    body.append('<p class="kicker">%s</p>' % esc(h["kicker"]))
-    body.append('<h1>%s</h1>' % esc(h["h1"]))
-    body.append('<p class="hero-dek">%s</p>' % esc(h["hero_dek"]))
-    body.append(seq_marks("zh"))
-    foot = []
-    for href, text, cls in h["hero_links"]:
-        foot.append('<a class="%s" href="%s">%s</a>' % (cls, href, esc(text)))
-    body.append('<p class="hero-foot">%s</p>' % "".join(foot))
-    body.append('</section>')
-
-    body.append('<section class="statement"><div class="statement-inner">')
-    body.append('<p class="kicker">%s</p>' % esc(h["statement_kicker"]))
-    body.append('<h2>%s</h2>' % esc(h["statement_h2"]))
-    body.append('<p class="statement-lede">%s</p>' % esc(h["statement_lede"]))
-    body.append('<div class="statement-cols">')
-    for e in h["ethic"]:
-        body.append('<div><h3>%s</h3><p>%s</p></div>' % (esc(e["rule"]), esc(e["text"])))
-    body.append('</div>')
-    body.append('<p class="statement-quote">%s</p>' % esc(h["statement_quote"]))
-    body.append('</div></section>')
-
-    core = zh_site.PILLAR
-    core_lis = "".join("<li>%s</li>" % esc(i) for i in core["key_points"][:4])
-    body.append(
-        '<section class="block block-core"><div class="core">\n'
-        '  <div class="core-text">\n'
-        '    <p class="kicker">%s</p>\n'
-        '    <h2>%s</h2>\n'
-        '    <p class="block-dek">%s</p>\n'
-        '    <ul class="core-list">%s</ul>\n'
-        '    <p class="core-more"><a class="btn" href="%s">%s</a>'
-        '<span class="core-time">%d 分鐘</span></p>\n'
-        '  </div>\n'
-        '</div></section>' % (esc(h["core_kicker"]), esc(h["core_h2"]), esc(h["core_dek"]),
-                              core_lis, core["path"], esc(h["core_cta"]), core["minutes"]))
-
-    body.append('<section class="block block-practice"><div class="block-head">'
-                '<p class="kicker">%s</p><h2>%s</h2><p class="block-dek">%s</p></div>'
-                '<div class="practice-grid">'
-                % (esc(h["practice_kicker"]), esc(h["practice_h2"]), esc(h["practice_dek"])))
-    for n, slug, items in h["practice"]:
-        g = zh_site.GUIDES[slug]
-        lis = "".join("<li>%s</li>" % esc(i) for i in items)
-        body.append(
-            '<a class="practice" href="/zh/read/%s/">\n'
-            '  <span class="practice-n">%s</span>\n'
-            '  <h3>%s</h3>\n'
-            '  <p class="practice-dek">%s</p>\n'
-            '  <ul>%s</ul>\n'
-            '  <span class="practice-more">%d 分鐘 &rarr;</span>\n'
-            '</a>' % (slug, esc(n), esc(g["title"]), esc(g["dek"]), lis, g["minutes"]))
-    body.append('</div></section>')
-
-    body.append('<section class="block"><div class="block-head"><p class="kicker">%s</p>'
-                '<h2>%s</h2></div>' % (esc(h["books_kicker"]), esc(h["books_h2"])))
-    for ch in CHANNELS:
-        num, name = BOOK_ZH[ch["key"]]
-        first = ch["articles"][0]
-        body.append(
-            '<a class="book" href="/%s/">\n'
-            '  <div class="book-num">%s</div>\n'
-            '  <div class="book-body">\n'
-            '    <h3>%s</h3>\n'
-            '    <p class="book-links">%d 篇 &middot; 由「%s」開始 &middot; 英文</p>\n'
-            '  </div>\n'
-            '</a>' % (ch["key"], esc(num), esc(name), len(ch["articles"]), esc(first["title"])))
-    body.append('</section>')
-    body.append('<div class="block-ad">%s</div>' % ad_unit("display", lang="zh"))
-
-    body.append('<section class="block"><div class="block-head"><p class="kicker">%s</p>'
-                '<h2>%s</h2></div><div class="start-grid">'
-                % (esc(h["start_kicker"]), esc(h["start_h2"])))
-    for n, slug in (("01", "positions"), ("02", "movement"), ("03", "foundation")):
-        g = zh_site.GUIDES[slug]
-        body.append('<a class="start" href="/zh/read/%s/"><span class="start-n">%s</span>'
-                    '<strong>%s</strong><em>%s</em></a>'
-                    % (slug, n, esc(g["title"]), esc(g["dek"])))
-    body.append('</div>')
-    body.append('<p class="all-link"><a href="/zh/topics/">%s &rarr;</a></p></section>'
-                % esc(h["all_link"]))
-
-    home_schema = graph(
-        ORG_LD, SITE_LD,
-        {"@type": "CollectionPage", "@id": BASE + "/zh/", "url": BASE + "/zh/",
-         "name": "01tao — 廣東話性教育同性健康",
-         "description": "廣東話（繁體）性健康書庫：解剖、快感、同意、避孕、檢測同照護，"
-                        "加一篇講點樣達到高潮嘅核心指南。",
-         "inLanguage": "zh-Hant-HK", "isPartOf": {"@id": SITE_ID},
-         "mainEntity": item_list(ALL_ARTICLES, BASE + "/zh/#library")})
-    return shell(h["title"], h["desc"], "/zh/", "\n".join(body), body_class="is-home",
-                 schema=home_schema, lang="zh", zh_path="/zh/",
-                 head_kw={"keywords": h["kw"]})
-
-
-def zh_topics_page():
-    t = zh_site.TOPICS
-    body = ['<header class="page-head page-head-wide"><p class="kicker">索引</p>'
-            '<h1>%s</h1><p class="dek">%s</p></header>' % (esc(t["h1"]), esc(t["dek"]))]
-    core = zh_site.PILLAR
-    body.append('<a class="core-row" href="%s"><span class="core-row-label">%s</span>'
-                '<strong>%s</strong><span class="core-row-dek">%s</span>'
-                '<span class="core-row-time">%d 分鐘</span></a>'
-                % (core["path"], esc(t["core_label"]), esc(core["title"]),
-                   esc(t["core_dek"]), core["minutes"]))
-    body.append('<p class="index-label">%s</p><ol class="article-index">' % esc(t["zh_label"]))
-    for slug in ("positions", "movement", "foundation"):
-        g = zh_site.GUIDES[slug]
-        body.append('<li><a href="/zh/read/%s/"><span class="idx">01</span><span class="txt">'
-                    '<strong>%s</strong><em>%s</em></span><span class="time">%d 分鐘</span></a></li>'
-                    % (slug, esc(g["title"]), esc(g["dek"]), g["minutes"]))
-    body.append('</ol>')
-    body.append('<p class="index-label">%s</p><ol class="article-index" lang="en">'
-                % esc(t["en_label"]))
-    for i, a in enumerate(ALL_ARTICLES, 1):
-        body.append('<li><a href="%s"><span class="idx">%02d</span><span class="txt">'
-                    '<strong>%s</strong><em>%s</em></span><span class="time">%d min</span></a></li>'
-                    % (article_url(a), i, esc(a["title"]), esc(a["dek"]), a["minutes"]))
-    body.append('</ol>')
-    body.append('<p class="inline-note">%s</p>' % esc(t["note"]))
-    page_url = BASE + "/zh/topics/"
-    schema = graph(
-        ORG_LD,
-        {"@type": "CollectionPage", "@id": page_url, "url": page_url,
-         "name": "01tao 廣東話指南索引", "inLanguage": "zh-Hant-HK",
-         "isPartOf": {"@id": SITE_ID},
-         "mainEntity": item_list(ALL_ARTICLES, page_url + "#list")},
-        crumb_ld([("01tao", "/zh/"), ("全部指南", "/zh/topics/")]))
-    return shell(t["title"], t["desc"], "/zh/topics/", "\n".join(body), schema=schema,
-                 lang="zh", zh_path="/zh/topics/",
-                 head_kw={"keywords": "性教育, 性健康, 廣東話, 指南索引"})
-
-
-def zh_adults_page():
-    p = zh_site.ADULTS
-    body = ['<article class="page">',
-            '<header class="page-head"><p class="kicker">%s</p><h1>%s</h1>'
-            % (esc(p["kicker"]), esc(p["h1"]))]
-    body.append('<p class="dek">%s</p>' % esc(p["dek"]))
-    body.append('<p class="post-meta">覆核日期 2027-01-01</p></header><div class="post-body">')
-    for s in p["sections"]:
-        body.append(render_section(s))
-    body.append('</div></article>')
-    page_url = BASE + "/zh/adults-only/"
-    schema = graph(
-        ORG_LD,
-        {"@type": "WebPage", "@id": page_url, "url": page_url, "name": p["title"],
-         "description": p["desc"], "inLanguage": "zh-Hant-HK", "isPartOf": {"@id": SITE_ID},
-         "dateModified": "2027-01-01", "isAccessibleForFree": True},
-        crumb_ld([("01tao", "/zh/"), (p["title"], "/zh/adults-only/")]))
-    return shell(p["title"], p["desc"], "/zh/adults-only/", "\n".join(body), schema=schema,
-                 lang="zh", zh_path="/zh/adults-only/",
-                 head_kw={"keywords": "成人網站, 18+, 年齡政策"})
 
 
 # --------------------------------------------------------------------------- output
@@ -1442,17 +944,6 @@ def llms_txt():
         "- [Medical disclaimer](%s/medical-disclaimer/)" % BASE,
         "- [Sitemap](%s/sitemap.xml)" % BASE,
         "",
-        "## Cantonese edition (Traditional Chinese, written Cantonese)",
-        "For Chinese readers, mostly in the United States: the same library, translated rather "
-        "than machine-translated. English is the default at the root; the Cantonese pages live "
-        "under /zh/ and switch automatically for browsers set to zh-Hant, zh-HK, zh-TW or yue.",
-        "- [首頁 / home](%s/zh/)" % BASE,
-        "- [點樣達到高潮 / how to orgasm](%s/zh/how-to-orgasm/)" % BASE,
-        "- [體位 / positions](%s/zh/read/positions/)" % BASE,
-        "- [郁動 / movement](%s/zh/read/movement/)" % BASE,
-        "- [飲食睡眠 / food and sleep](%s/zh/read/foundation/)" % BASE,
-        "- [指南索引 / index](%s/zh/topics/)" % BASE,
-        "",
     ]
     return "\n".join(lines)
 
@@ -1470,15 +961,6 @@ def build():
 
     for p in pages.PAGES:
         write("%s/index.html" % p["path"].strip("/"), simple_page(p))
-
-    # The Cantonese edition lives under /zh/. English stays the default at the root, and the
-    # two sets declare each other through hreflang and the zh-counterpart meta.
-    write("zh/index.html", zh_home_page())
-    write("zh/how-to-orgasm/index.html", zh_pillar_page())
-    write("zh/topics/index.html", zh_topics_page())
-    write("zh/adults-only/index.html", zh_adults_page())
-    for slug in ("positions", "movement", "foundation"):
-        write("zh/read/%s/index.html" % slug, zh_guide_page(slug))
 
     # data file for the filter and for anyone who wants the index as JSON
     payload = [{
@@ -1500,33 +982,12 @@ def build():
         urls.append((article_url(a), a["date"], "0.6", "monthly"))
     for p in pages.PAGES:
         urls.append((p["path"], p.get("updated", "2027-01-01"), "0.3", "yearly"))
-    # Cantonese edition: same priorities as the English pages they translate, minus a notch for
-    # the language layer. Alternates are declared in the sitemap as well as in the head.
-    urls += [("/zh/", "2027-01-01", "0.9", "weekly"),
-             ("/zh/how-to-orgasm/", pillar.PILLAR["date"], "0.8", "monthly"),
-             ("/zh/topics/", "2027-01-01", "0.7", "weekly"),
-             ("/zh/read/positions/", "2027-01-01", "0.6", "monthly"),
-             ("/zh/read/movement/", "2027-01-01", "0.6", "monthly"),
-             ("/zh/read/foundation/", "2027-01-01", "0.6", "monthly"),
-             ("/zh/adults-only/", "2027-01-01", "0.3", "yearly")]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-           '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, lastmod, priority, freq in urls:
-        alts = ""
-        zh_path = ZH_PAGES.get(path)
-        if zh_path:
-            alts = ('<xhtml:link rel="alternate" hreflang="en" href="%s%s"/>'
-                    '<xhtml:link rel="alternate" hreflang="zh-Hant" href="%s%s"/>' % (BASE, path, BASE, zh_path))
-        elif path.startswith("/zh/"):
-            en_path = path[3:] or "/"
-            if en_path in ZH_PAGES:
-                alts = ('<xhtml:link rel="alternate" hreflang="en" href="%s%s"/>'
-                        '<xhtml:link rel="alternate" hreflang="zh-Hant" href="%s%s"/>'
-                        % (BASE, en_path, BASE, path))
-        xml.append("  <url><loc>%s%s</loc>%s<lastmod>%s</lastmod>"
+        xml.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod>"
                    "<changefreq>%s</changefreq><priority>%s</priority></url>"
-                   % (BASE, path, alts, lastmod, freq, priority))
+                   % (BASE, path, lastmod, freq, priority))
     xml.append("</urlset>")
     write("sitemap.xml", "\n".join(xml) + "\n")
 

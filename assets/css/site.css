@@ -27,28 +27,6 @@
 
 * { box-sizing: border-box; }
 
-/* Cantonese edition. Latin type has no glyphs for 繁體, so the stack hands Chinese off to a
-   Traditional serif first and keeps the Latin faces for digits, units and drug names. The
-   line height opens up because Chinese characters are square and need more air. */
-html[lang="zh-Hant-HK"] {
-  /* Latin and digits resolve to the site's own faces first, so every dose, hour and percentage
-     keeps its normal proportional digits instead of switching to full-width CJK numerals;
-     Chinese characters fall through to a Traditional face after them. */
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-           "Songti TC", "Noto Serif TC", "Source Han Serif TC", "PMingLiU", "MingLiU", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
-          "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Microsoft JhengHei UI", sans-serif;
-}
-html[lang="zh-Hant-HK"] body { line-height: 1.85; }
-html[lang="zh-Hant-HK"] .post-body,
-html[lang="zh-Hant-HK"] .page .post-body { line-height: 1.95; }
-html[lang="zh-Hant-HK"] h1,
-html[lang="zh-Hant-HK"] h2,
-html[lang="zh-Hant-HK"] h3 { letter-spacing: 0; }
-html[lang="zh-Hant-HK"] .kicker,
-html[lang="zh-Hant-HK"] .panel-label,
-html[lang="zh-Hant-HK"] .foot-label { letter-spacing: .12em; }
-
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -131,34 +109,6 @@ a:hover { color: var(--rose); }
 }
 .channels a:hover { background: var(--rose-soft); color: var(--rose-deep); }
 .channels a.is-active { color: var(--rose-deep); box-shadow: inset 0 -2px 0 var(--rose); }
-
-/* EN / 廣東話 toggle. Quiet by design: the language choice is a preference, not a call
-   to action, so it reads as a small pair of labels at the end of the header. */
-.lang-switch {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-  margin: 0;
-  font-family: var(--sans);
-  font-size: .72rem;
-  letter-spacing: .06em;
-  flex: none;
-}
-.lang-switch::before {
-  content: "";
-  width: 1px;
-  height: 14px;
-  background: var(--rule);
-  margin-right: .2rem;
-}
-.lang-switch a {
-  color: var(--muted);
-  text-decoration: none;
-  padding: .15rem .1rem;
-  border-bottom: 1px solid transparent;
-}
-.lang-switch a:hover { color: var(--rose-deep); border-bottom-color: var(--rose); }
-.lang-switch a.is-current { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* -------------------------------------------------------------- shared */
 

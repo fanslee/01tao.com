@@ -83,7 +83,6 @@ def main():
 
     for rel, html in pages():
         count += 1
-        is_zh = rel.startswith("/zh/")
         title = (TITLE_RE.search(html) or [None, ""])[1].strip()
         desc = (DESC_RE.search(html) or [None, ""])[1].strip()
         h1s = H1_RE.findall(html)
@@ -96,10 +95,7 @@ def main():
         else:
             if len(title) > 65:
                 errors.append("%s title is %d chars: %s" % (rel, len(title), title))
-            # A Chinese title carries the same meaning in roughly half the characters, so the
-            # short-title floor drops for /zh/ instead of pushing padding into the title.
-            floor = 12 if is_zh else 25
-            if len(title) < floor:
+            if len(title) < 25:
                 warnings.append("%s title is short (%d): %s" % (rel, len(title), title))
             seen_titles.setdefault(title, []).append(rel)
             if "01tao" not in title:
@@ -108,8 +104,7 @@ def main():
         if not desc:
             errors.append("%s has no description" % rel)
         else:
-            lo, hi = (60, 190) if is_zh else (110, 165)
-            if not lo <= len(desc) <= hi:
+            if not 110 <= len(desc) <= 165:
                 warnings.append("%s description is %d chars" % (rel, len(desc)))
             seen_descs.setdefault(desc, []).append(rel)
 
@@ -126,10 +121,9 @@ def main():
         if "/read/" in rel or "how-to-orgasm" in rel:
             if 'class="answer"' not in html:
                 errors.append("%s has no short-answer block" % rel)
-            reviewed = "Reviewed " in html or "覆核日期" in html
-            if not reviewed:
+            if "Reviewed " not in html:
                 errors.append("%s has no reviewed date" % rel)
-            if rel.count("/") == 3 and not is_zh:  # /read/<slug>/index.html
+            if rel.count("/") == 3:  # /read/<slug>/index.html
                 slug = rel.split("/")[2]
                 m = seo.OVERRIDES.get(slug)
                 if m and m.get("kw"):
