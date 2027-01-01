@@ -62,16 +62,16 @@ def ad_unit(kind="display", label="Advertisement"):
         return ""
     slot = (SITE.get("ad_slots") or {}).get(kind, "")
     if slot:
-        attrs = (' data-ad-layout="in-article" data-ad-format="fluid"'
-                 if kind == "in_article"
-                 else ' data-ad-format="auto" data-full-width-responsive="true"')
+        # Both units are responsive "auto" units, so every position uses the same
+        # attributes. An in-article layout attribute would only work with a unit created
+        # as In-article, and a mismatch renders nothing rather than a smaller ad.
         return (
             '<div class="ad-unit">\n'
             '  <p class="ad-label">%s</p>\n'
             '  <ins class="adsbygoogle" style="display:block" data-ad-client="%s" '
-            'data-ad-slot="%s"%s></ins>\n'
+            'data-ad-slot="%s" data-ad-format="auto" data-full-width-responsive="true"></ins>\n'
             '  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>\n'
-            '</div>' % (label, SITE["adsense"], slot, attrs)
+            '</div>' % (label, SITE["adsense"], slot)
         )
     return '<div class="ad-slot"><span>%s</span></div>' % label
 

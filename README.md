@@ -76,18 +76,21 @@ failing open, and a `noscript` line inside it says so.
 AdSense loader, every unit and the placeholders in one pass. `ads.txt` and the publisher
 id stay either way.
 
-Two slot ids live in the same file under `SITE["ad_slots"]`. Create the units in AdSense
-(Ads → By ad unit), then paste the ids:
+Two slot ids live in the same file under `SITE["ad_slots"]`. Both are responsive `auto` units
+already running on the same publisher account, so every position emits the same attributes
+(`data-ad-format="auto"`, full-width responsive). Do not add `data-ad-layout="in-article"` unless
+the unit was actually created as an In-article unit: a mismatch renders nothing at all.
 
 ```python
 "ad_slots": {
-    "in_article": "1234567890",   # "In-article" unit, fluid format
-    "display":    "0987654321",   # "Display" unit, responsive
+    "in_article": "6825683285",   # rectangle / auto unit
+    "display":    "1338418855",   # banner / auto unit
 },
 ```
 
 While an id is empty the build writes a labelled placeholder instead of an empty `<ins>`,
-so the layout never shows a blank frame.
+so the layout never shows a blank frame. Sharing a unit across two sites works, but AdSense
+reports the impressions under one ad unit; create dedicated units if per-site numbers matter.
 
 Placement is fixed and deliberately sparse — at most two units on any page:
 

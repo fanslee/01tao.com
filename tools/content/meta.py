@@ -13,8 +13,8 @@ SITE = {
     # Leave a value empty and the build writes a labelled placeholder instead of an
     # empty <ins>, so nothing looks broken before the units are created.
     "ad_slots": {
-        "in_article": "",
-        "display": "",
+        "in_article": "6825683285",   # rectangle / auto unit, already live on peacepandacoin.com
+        "display": "1338418855",      # banner / auto unit, already live on peacepandacoin.com
     },
 }
 
