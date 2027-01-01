@@ -40,7 +40,29 @@ for ch in CHANNELS:
         ALL_ARTICLES.append(a)
 BY_SLUG = {a["slug"]: a for a in ALL_ARTICLES}
 
-ADS_SLOT = "<div class=\"ad-slot\"><span>Advertisement</span></div>"
+def ad_unit(kind="display", label="Advertisement"):
+    """One ad position.
+
+    With a slot id configured this is a real AdSense unit; without one it degrades to a
+    labelled placeholder, which keeps the rhythm of the page and never shows a blank frame.
+    Positions are deliberately few: at most two per page, never above the first heading.
+    """
+    if not ADS:
+        return ""
+    slot = (SITE.get("ad_slots") or {}).get(kind, "")
+    if slot:
+        attrs = (' data-ad-layout="in-article" data-ad-format="fluid"'
+                 if kind == "in_article"
+                 else ' data-ad-format="auto" data-full-width-responsive="true"')
+        return (
+            '<div class="ad-unit">\n'
+            '  <p class="ad-label">%s</p>\n'
+            '  <ins class="adsbygoogle" style="display:block" data-ad-client="%s" '
+            'data-ad-slot="%s"%s></ins>\n'
+            '  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>\n'
+            '</div>' % (label, SITE["adsense"], slot, attrs)
+        )
+    return '<div class="ad-slot"><span>%s</span></div>' % label
 
 
 # --------------------------------------------------------------------------- utils
@@ -315,12 +337,17 @@ def article_page(a):
     body.append(key_points(a.get("key_points")))
     if a.get("lead"):
         body.append('<p class="lead">%s</p>' % esc(a["lead"]))
-    if ADS:
-        body.append(ADS_SLOT)
-    for s in a["sections"]:
+    sections = a["sections"]
+    for i, s in enumerate(sections):
         body.append(render_section(s))
+        # one in-article unit, after the second section: below the fold, never in the
+        # middle of a sentence or a list
+        if i == 1:
+            body.append(ad_unit("in_article"))
     body.append(clinical(a.get("clinical")))
     body.append(faq_block(a.get("faq")))
+    # second unit, at the end of the reading column: a natural stopping point
+    body.append(ad_unit("display"))
 
     # related
     related = [BY_SLUG[s] for s in a.get("related", []) if s in BY_SLUG]

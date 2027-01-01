@@ -5,8 +5,17 @@ SITE = {
     "name": "01tao",
     "base": "https://01tao.com",
     "adsense": "ca-pub-6287873141294419",
-    # Set to False to remove the AdSense loader, every ad slot and ads.txt from the build.
+    # Set to False to remove the AdSense loader, every ad unit and ads.txt from the build.
     "ads": True,
+    # Ad unit slot ids from AdSense (Ads > By ad unit). Two units are used:
+    #   in_article -> "In-article" unit, shown inside long guides
+    #   display    -> "Display" / responsive unit, shown in the other slots
+    # Leave a value empty and the build writes a labelled placeholder instead of an
+    # empty <ins>, so nothing looks broken before the units are created.
+    "ad_slots": {
+        "in_article": "",
+        "display": "",
+    },
 }
 
 # The three claims in the homepage statement band, in order.
